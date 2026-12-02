@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program Ops Toolkit</title>
+<meta name="description" content="Small, working tools for program and operations work: stakeholder communication, change rollout, and cutting through jargon.">
+<style>
+:root{
+  --bg:#f4f2ec;--surface:#fbfaf6;--ink:#1f2420;--muted:#586058;--line:#d6d2c4;
+  --accent:#2f5d50;--accent-ink:#fff;--tag-bg:#dfe8e2;--tag-ink:#23463b;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#141815;--surface:#1b201c;--ink:#e9ece7;--muted:#a1aaa1;--line:#2d352f;
+    --accent:#7fc3ac;--accent-ink:#0d2119;--tag-bg:#26332c;--tag-ink:#bfe3d4}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:56px 20px 72px}
+h1{font:600 clamp(2rem,5vw,2.8rem)/1.1 Georgia,"Times New Roman",serif;margin:0 0 10px;letter-spacing:-.01em}
+.lede{font-size:1.1rem;color:var(--muted);max-width:60ch;margin:0 0 8px}
+.byline{font-size:.95rem;color:var(--muted);margin:0 0 40px}
+.byline a{color:var(--accent)}
+h2{font:600 .8rem/1.3 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:40px 0 14px}
+.cards{display:grid;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 22px 20px}
+.card h3{font:600 1.25rem/1.25 Georgia,"Times New Roman",serif;margin:0 0 6px}
+.card p{margin:0 0 10px}
+.problem{color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.tag{background:var(--tag-bg);color:var(--tag-ink);border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:500}
+.actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;
+  padding:9px 16px;border-radius:8px;font-size:.95rem}
+.btn:hover{filter:brightness(1.08)}
+.link{color:var(--accent);font-size:.95rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.side{opacity:.95}
+.note{color:var(--muted);font-size:.95rem;max-width:62ch}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Program Ops Toolkit</h1>
+  <p class="lede">Small, working tools for the unglamorous parts of program and operations work: getting the right message to the right people, and making change stick.</p>
+  <p class="byline">Built by a program and operations leader. Everything here runs in your browser, with no sign-up and nothing stored on a server.</p>
+
+  <h2>Tools</h2>
+  <div class="cards">
+
+    <article class="card">
+      <h3>Stakeholder Communication Generator</h3>
+      <p class="problem"><strong>The problem:</strong> every project needs a communication plan, and most get written from scratch under deadline pressure, so audiences get the wrong level of detail at the wrong cadence.</p>
+      <p>Answer a few questions about the project and its audiences. It returns a stakeholder matrix, message templates, escalation paths, and success metrics you can export as markdown.</p>
+      <div class="tags">
+        <span class="tag">Stakeholder analysis</span>
+        <span class="tag">Communication planning</span>
+        <span class="tag">Change management</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="stakeholder-communication-generator/">Open the tool</a>
+        <a class="link" href="https://github.com/mc1r-variant/program-management-showcase/tree/main/docs/stakeholder-communication-generator">Read how it works</a>
+      </div>
+    </article>
+
+    <article class="card side">
+      <h3>Tech Term Translator</h3>
+      <p class="problem"><strong>The problem:</strong> jargon fatigue is real. This one is a side project, and it is meant to be funny.</p>
+      <p>Type a buzzword and get an honest, slightly sarcastic translation, with commentary from a certain paperclip.</p>
+      <div class="tags">
+        <span class="tag">Side project</span>
+        <span class="tag">Plain language</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="tech-term-translator/">Open the tool</a>
+        <a class="link" href="https://github.com/mc1r-variant/program-management-showcase/tree/main/docs/tech-term-translator">Read how it works</a>
+      </div>
+    </article>
+
+  </div>
+
+  <h2>How these are made</h2>
+  <p class="note">I design each tool around a real program-management problem, build it with AI coding assistants, and review and test the result myself. I'm not a software engineer. The point is to show how program and operations people can turn a process pain point into something usable, and to be open about how.</p>
+
+  <footer>
+    Source and write-ups on <a href="https://github.com/mc1r-variant/program-management-showcase">GitHub</a>. Tools are provided as-is under the MIT license.
+  </footer>
+</main>
+</body>
+</html>
