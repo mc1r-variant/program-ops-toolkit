@@ -1,7 +1,7 @@
 const translations = {
   "microsoft teams": "The app that requires 3 logins and still drops your call.",
   "Windows 95 Launch": "[start me up](https://tinyurl.com/y2c357p7)",
-  "microsoft": "The company that convinced the world we need [17 different ways](https://youtu.be/8To-6VIJZRE) to collaborate badly.",
+  "microsoft": "The company that convinced the world we need to collaborate badly.",
   "clippy": "Your overly enthusiastic but completely unhelpful paperclip coworker.",
   "ai": "Magic marketing term for 'if statements' and unfinished features.",
   "synergy": "We don't know what it means either, but it sounds important.",
