@@ -1,4 +1,4 @@
-# 🛠️ Program Management Showcase
+# 🛠️ Program Ops Toolkit
 
 This repository contains small, beginner-friendly projects that demonstrate how program management intersects with technical tools, stakeholder communication, and process improvement.
 
