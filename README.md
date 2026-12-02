@@ -4,13 +4,10 @@ This repository contains small, beginner-friendly projects that demonstrate how 
 
 ## 📂 Projects
 
-1. **[Project Tracker App](https://mc1r-variant.github.io/program-management-showcase/project-tracker-app/)**  
-   A simple app to simulate tracking tasks, owners, and timelines.
-
-2. **[Stakeholder Communication Generator](https://mc1r-variant.github.io/program-management-showcase/stakeholder-communication-generator/)**  
+1. **[Stakeholder Communication Generator](https://mc1r-variant.github.io/program-management-showcase/stakeholder-communication-generator/)**  
 A web-based tool that helps you craft clear, professional communications for different stakeholder groups. 
 
-3. **[Tech Term Translator](https://mc1r-variant.github.io/program-management-showcase/tech-term-translator/)**  
+2. **[Tech Term Translator](https://mc1r-variant.github.io/program-management-showcase/tech-term-translator/)**  
 Converts technical jargon into stakeholder-friendly ~~explanations~~ silliness.
 
 ## ✨ Why This Repo?
