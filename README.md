@@ -1,6 +1,6 @@
 # Program Ops Toolkit
 
-Small, working tools for the unglamorous parts of program and operations work: getting the right message to the right people, and making change stick.
+Small, working tools for the unglamorous parts of program and operations work: getting the right message to the right people, deciding what fits, and making change stick.
 
 **[Open the toolkit →](https://mc1r-variant.github.io/program-ops-toolkit/)**
 
@@ -8,6 +8,7 @@ Small, working tools for the unglamorous parts of program and operations work: g
 
 | Tool | Problem it addresses | Try it |
 |---|---|---|
+| **The Cut Line** | Teams have more ideas than time, and a ranked list with no limit hides what you're choosing not to do. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/the-cut-line/) · [Docs](docs/the-cut-line/) |
 | **Stakeholder Communication Generator** | Communication plans get written from scratch under deadline pressure, so audiences get the wrong detail at the wrong cadence. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/stakeholder-communication-generator/) · [Docs](docs/stakeholder-communication-generator/) |
 | **Tech Term Translator** *(side project)* | Jargon fatigue. Meant to be funny. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/tech-term-translator/) · [Docs](docs/tech-term-translator/) |
 
@@ -19,12 +20,13 @@ I design each tool around a real program-management problem, build it with AI co
 
 Everything runs in the browser. There is no sign-up and nothing is stored on a server. The one outbound step is the Stakeholder Generator's optional "create GitHub issue" button, which opens a prefilled issue on GitHub when you click it.
 
-## Each tool's README follows the same shape
+## How new tool READMEs are written
 
 - **Challenge:** the problem and who has it
-- **What I built:** what the tool does
-- **Outcomes:** what it gives you
-- **Key learnings:** what I'd tell someone building a similar tool
+- **What it does:** a plain-language description
+- **Outcomes it gives you:** what you get from using it
+- **Practices behind it:** the PM and Agile ideas it draws on, and where it simplifies them
+- **Design choices:** what was left out on purpose, and what to test next
 
 ## License
 
