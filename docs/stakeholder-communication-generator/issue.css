@@ -1,0 +1,30 @@
+.issue-controls {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    padding: 24px 40px 0;
+}
+
+.issue-controls .form-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.issue-help {
+    margin-top: 6px;
+    color: #5f6b76;
+    font-size: 0.9rem;
+}
+
+.issue-controls .btn-primary {
+    flex-shrink: 0;
+    margin-bottom: 1px;
+}
+
+@media (max-width: 768px) {
+    .issue-controls {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 24px 20px 0;
+    }
+}

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>📢 Stakeholder Communication Generator</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="issue.css">
 </head>
 <body>
     <div class="container">
@@ -148,6 +149,15 @@
                 </div>
             </div>
 
+            <div class="issue-controls">
+                <div class="form-group">
+                    <label for="issueRepo">GitHub repository (owner/repo):</label>
+                    <input type="text" id="issueRepo" value="mc1r-variant/program-management-showcase" placeholder="owner/repository" autocomplete="off">
+                    <p class="issue-help">Opens a pre-filled GitHub issue form. You can review and submit it there.</p>
+                </div>
+                <button type="button" class="btn-primary" onclick="createGitHubIssue()">Create Issue in GitHub ↗</button>
+            </div>
+
             <div class="results-content" id="resultsContent">
                 <!-- Generated content will appear here -->
             </div>
@@ -160,5 +170,6 @@
     </div>
 
     <script src="script.js"></script>
+    <script src="issue.js"></script>
 </body>
 </html>
