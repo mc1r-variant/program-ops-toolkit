@@ -4,7 +4,7 @@ A web-based tool that generates comprehensive stakeholder communication plans fo
 
 ## 🌐 Live Demo
 
-**[Try it now →](https://mc1r-variant.github.io/program-management-showcase/stakeholder-communication-generator/)**
+**[Try it now →](https://mc1r-variant.github.io/program-ops-toolkit/stakeholder-communication-generator/)**
 
 ## ✨ Features
 

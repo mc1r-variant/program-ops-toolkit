@@ -2,14 +2,14 @@
 
 Small, working tools for the unglamorous parts of program and operations work: getting the right message to the right people, and making change stick.
 
-**[Open the toolkit →](https://mc1r-variant.github.io/program-management-showcase/)**
+**[Open the toolkit →](https://mc1r-variant.github.io/program-ops-toolkit/)**
 
 ## Tools
 
 | Tool | Problem it addresses | Try it |
 |---|---|---|
-| **Stakeholder Communication Generator** | Communication plans get written from scratch under deadline pressure, so audiences get the wrong detail at the wrong cadence. | [Open](https://mc1r-variant.github.io/program-management-showcase/stakeholder-communication-generator/) · [Docs](docs/stakeholder-communication-generator/) |
-| **Tech Term Translator** *(side project)* | Jargon fatigue. Meant to be funny. | [Open](https://mc1r-variant.github.io/program-management-showcase/tech-term-translator/) · [Docs](docs/tech-term-translator/) |
+| **Stakeholder Communication Generator** | Communication plans get written from scratch under deadline pressure, so audiences get the wrong detail at the wrong cadence. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/stakeholder-communication-generator/) · [Docs](docs/stakeholder-communication-generator/) |
+| **Tech Term Translator** *(side project)* | Jargon fatigue. Meant to be funny. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/tech-term-translator/) · [Docs](docs/tech-term-translator/) |
 
 ## Why this exists
 

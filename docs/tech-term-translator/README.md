@@ -29,7 +29,7 @@ Also: it’s a great way to show off beginner-friendly JS skills like:
 
 ## 🔗 Live Demo
 
-👉 [Tech Term Translator on GitHub Pages](https://mc1r-variant.github.io/program-management-showcase/tech-term-translator/)
+👉 [Tech Term Translator on GitHub Pages](https://mc1r-variant.github.io/program-ops-toolkit/tech-term-translator/)
 
 
 ---
