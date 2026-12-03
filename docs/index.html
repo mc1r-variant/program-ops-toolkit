@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Program Ops Toolkit</title>
-<meta name="description" content="Small, working tools for program and operations work: stakeholder communication, change rollout, and cutting through jargon.">
+<meta name="description" content="Small, working tools for program and operations work: turning requests into problems, deciding what fits, communicating with stakeholders, and cutting through jargon.">
 <style>
 :root{
   --bg:#f4f2ec;--surface:#fbfaf6;--ink:#1f2420;--muted:#586058;--line:#d6d2c4;
@@ -37,6 +37,10 @@ h2{font:600 .8rem/1.3 system-ui,sans-serif;text-transform:uppercase;letter-spaci
 .link{color:var(--accent);font-size:.95rem}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .side{opacity:.95}
+.step-label{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 4px !important}
+.card.soon{background:transparent;border-style:dashed}
+.card.soon h3{color:var(--muted)}
+.soon-flag{display:inline-block;font-size:.8rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 11px}
 .note{color:var(--muted);font-size:.95rem;max-width:62ch}
 footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 footer a{color:var(--accent)}
@@ -48,10 +52,28 @@ footer a{color:var(--accent)}
   <p class="lede">Small, working tools for the unglamorous parts of program and operations work: getting the right message to the right people, deciding what fits, and making change stick.</p>
   <p class="byline">Built by a program and operations leader. Everything here runs in your browser, with no sign-up and nothing stored on a server.</p>
 
-  <h2>Tools</h2>
+  <h2>A flow for product decisions</h2>
+  <p class="note">From a stakeholder's request to a recorded decision. Each tool works on its own, and they are designed to be used in this order.</p>
   <div class="cards">
 
     <article class="card">
+      <p class="step-label">Step 1 of 4</p>
+      <h3>Request to Problem</h3>
+      <p class="problem"><strong>The problem:</strong> people ask for solutions ("add a dashboard") when what you need to understand is the problem behind them, and it is hard to say no, or ask questions, without sounding dismissive.</p>
+      <p>Write down what was asked, answer a few plain questions about who has the problem and how you know, and get a short summary, a suggested next step, and a draft reply you can send.</p>
+      <div class="tags">
+        <span class="tag">Intake</span>
+        <span class="tag">Problem framing</span>
+        <span class="tag">Stakeholder communication</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="request-to-problem/">Open the tool</a>
+        <a class="link" href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/docs/request-to-problem">Read how it works</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <p class="step-label">Step 2 of 4</p>
       <h3>The Cut Line</h3>
       <p class="problem"><strong>The problem:</strong> teams almost always have more ideas than time, and a ranked list with no limit hides what you're really choosing not to do.</p>
       <p>List your ideas, say how much time you have, and see a line drawn where time runs out. Everything above fits. Everything below waits. Written so anyone can use it, no product-management vocabulary needed.</p>
@@ -65,6 +87,25 @@ footer a{color:var(--accent)}
         <a class="link" href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/docs/the-cut-line">Read how it works</a>
       </div>
     </article>
+
+    <article class="card soon">
+      <p class="step-label">Step 3 of 4</p>
+      <h3>Assumption Board</h3>
+      <p>Write down what you are assuming, rank each assumption by how bad it would be if you were wrong, and pick the cheapest way to test the riskiest ones first.</p>
+      <p><span class="soon-flag">Coming soon</span></p>
+    </article>
+
+    <article class="card soon">
+      <p class="step-label">Step 4 of 4</p>
+      <h3>Decision Log</h3>
+      <p>Record what you decided, why, who owns it, and when to look at it again, so the reasoning is still there when someone asks.</p>
+      <p><span class="soon-flag">Coming soon</span></p>
+    </article>
+
+  </div>
+
+  <h2>More tools</h2>
+  <div class="cards">
 
     <article class="card">
       <h3>Stakeholder Communication Generator</h3>

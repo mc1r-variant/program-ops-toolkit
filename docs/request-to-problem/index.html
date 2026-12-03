@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request to Problem</title>
+<meta name="description" content="Someone asked for something. Before you say yes or no, find out what problem they are really trying to solve.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../">&larr; Program Ops Toolkit</a> &middot; Step 1 of 4</p>
+
+  <h1>Request to Problem</h1>
+  <p class="lede">Someone asked for something. Before you say yes or no, find out what problem they are really trying to solve.</p>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How it works</h2>
+    <ol class="steps">
+      <li><strong>Write down the request</strong> the way it was asked.</li>
+      <li><strong>Answer a few questions</strong> about who has the problem and how you know.</li>
+      <li><strong>Get a plain summary, a suggested next step, and a draft reply</strong> you can send.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="reqTitle" class="panel">
+    <h2 id="reqTitle">1. What was asked for?</h2>
+    <div class="form-grid">
+      <div class="span2">
+        <label for="request">The request, in their words</label>
+        <input id="request" type="text" maxlength="160" autocomplete="off" placeholder="e.g. Can you add a dashboard to the app?">
+      </div>
+      <div class="span2">
+        <label for="asker">Who asked? <span class="opt">(optional, used in the draft reply)</span></label>
+        <input id="asker" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Priya">
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="probTitle" class="panel">
+    <h2 id="probTitle">2. What is the problem behind it?</h2>
+    <p class="hint top">Answer what you know. Leaving something blank is fine. The tool will tell you what is still missing.</p>
+    <div class="form-grid">
+      <div class="span2">
+        <label for="who">Who has the problem?</label>
+        <input id="who" type="text" maxlength="120" autocomplete="off" placeholder="e.g. Account managers who prepare for customer calls">
+      </div>
+      <div class="span2">
+        <label for="goal">What are they trying to get done?</label>
+        <textarea id="goal" rows="2" maxlength="300" placeholder="e.g. Prepare for a customer call without opening five different tools"></textarea>
+      </div>
+      <div class="span2">
+        <label for="today">What do they do today instead? <span class="opt">(&ldquo;nothing&rdquo; is a fine answer)</span></label>
+        <textarea id="today" rows="2" maxlength="300" placeholder="e.g. They copy numbers from several tools into a spreadsheet by hand"></textarea>
+      </div>
+      <div class="span2">
+        <label for="evidence">How do you know this is real?</label>
+        <select id="evidence"></select>
+      </div>
+      <div>
+        <label for="reach">How many people run into it?</label>
+        <select id="reach"></select>
+      </div>
+      <div>
+        <label for="pain">How bad is it when they do?</label>
+        <select id="pain"></select>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="resTitle">
+    <h2 id="resTitle">3. What to do next</h2>
+
+    <p id="resultPrompt" class="prompt">Start by writing down what was asked for. Your results will appear here.</p>
+
+    <div id="resultBody" hidden>
+      <div class="card">
+        <h3>What we know</h3>
+        <ul id="checks" class="checks"></ul>
+      </div>
+
+      <div class="card suggest" role="status" aria-live="polite">
+        <h3 id="suggestTitle"></h3>
+        <p id="suggestReason" class="reason"></p>
+      </div>
+
+      <fieldset class="decide">
+        <legend>What will you do?</legend>
+        <label class="choice" for="dec-forward">
+          <input type="radio" name="decision" id="dec-forward" value="forward">
+          <span>Take it forward</span><span class="tag" id="tag-forward"></span>
+        </label>
+        <label class="choice" for="dec-ask">
+          <input type="radio" name="decision" id="dec-ask" value="ask">
+          <span>Ask more questions first</span><span class="tag" id="tag-ask"></span>
+        </label>
+        <label class="choice" for="dec-notnow">
+          <input type="radio" name="decision" id="dec-notnow" value="notnow">
+          <span>Not now</span><span class="tag" id="tag-notnow"></span>
+        </label>
+        <button type="button" id="useSuggestion" class="btn-quiet small" hidden>Use the suggestion</button>
+      </fieldset>
+
+      <div class="card">
+        <h3>The problem, in plain words</h3>
+        <dl id="summary" class="summary"></dl>
+        <div class="row-actions">
+          <button type="button" id="copySummary" class="btn-quiet">Copy summary</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>A draft reply</h3>
+        <p class="hint top">Edit it into your own voice before you send it.</p>
+        <div id="reply" class="reply"></div>
+        <div class="row-actions">
+          <button type="button" id="copyReply" class="btn">Copy reply</button>
+        </div>
+      </div>
+
+      <div class="card next">
+        <h3>What comes next</h3>
+        <p id="nextText"></p>
+        <p id="nextLink"><a class="btn-link" href="../the-cut-line/">Go to The Cut Line &rarr;</a></p>
+      </div>
+    </div>
+
+    <div class="toolbar actions">
+      <button type="button" id="loadExample" class="btn-quiet">Load an example</button>
+      <button type="button" id="startOver" class="btn-quiet">Start a new request</button>
+      <span id="copyStatus" class="msg" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <details class="more">
+    <summary>How does it decide what to suggest?</summary>
+    <p>It looks at six things: who has the problem, what they are trying to get done, what they do today, whether you have real evidence, how many people are affected, and how bad it is.</p>
+    <ul>
+      <li>If you don't yet know <em>who</em> has the problem or <em>what they are trying to do</em>, it suggests asking more questions.</li>
+      <li>If only one or two people are affected and it is a mild annoyance, it suggests &ldquo;not now.&rdquo;</li>
+      <li>If you have real evidence and know how many people and how bad, it suggests taking it forward.</li>
+      <li>Otherwise it lists what is still unknown and drafts the questions for you.</li>
+    </ul>
+    <p>It is only a suggestion. You make the call, and you can change it with the buttons above. A request from your boss or a big customer can matter for reasons this tool can't see.</p>
+    <p>If you take it forward, the tool also suggests a rating for The Cut Line, based on how many people are affected and how badly.</p>
+  </details>
+
+  <footer>
+    Everything stays in your browser. Nothing is sent anywhere. Part of the <a href="../">Program Ops Toolkit</a>.
+  </footer>
+  <noscript><p class="msg">This tool needs JavaScript to run.</p></noscript>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
