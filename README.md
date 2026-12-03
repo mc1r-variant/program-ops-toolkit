@@ -29,14 +29,6 @@ I come to this work from program and project management and operations, where I�
 Each tool starts with a practical problem from program, project, or operations work. I design and build small tools to explore a useful approach, then review and test what I’ve made. This is a work in progress—part toolkit, part hands-on learning project—and I’m sharing what I learn as I go.
 
 
-## How new tool READMEs are written
-
-- **Challenge:** the problem and who has it
-- **What it does:** a plain-language description
-- **Outcomes it gives you:** what you get from using it
-- **Practices behind it:** the PM and Agile ideas it draws on, and where it simplifies them
-- **Design choices:** what was left out on purpose, and what to test next
-
 ## License
 
 MIT. Use and adapt freely.
