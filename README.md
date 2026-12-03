@@ -24,11 +24,10 @@ From a stakeholder's request to a recorded decision. Each tool works on its own,
 
 ## Why this exists
 
-I work as a program and operations leader. My approach is to start with the people using a process, find where work is stuck, and build the clarity and trust that get it moving again. These tools are small, concrete examples of that approach.
+ come to this work from program and project management and operations, where I’ve focused on helping people navigate complex work, clarify what needs to happen, and make change stick. I’m now building my product management skills, and this toolkit is a way to explore where those disciplines meet: understanding needs, deciding what to focus on, testing assumptions, and helping teams act on decisions.
 
-I design each tool around a real program-management problem, build it with AI coding assistants, and review and test the result myself. I'm not a software engineer. The goal is to show how program and operations people can turn a process pain point into something usable, and to be open about how.
+Each tool starts with a practical problem from program, project, or operations work. I design and build small tools to explore a useful approach, then review and test what I’ve made. This is a work in progress—part toolkit, part hands-on learning project—and I’m sharing what I learn as I go.
 
-Everything runs in the browser. There is no sign-up and nothing is stored on a server. The one outbound step is the Stakeholder Generator's optional "create GitHub issue" button, which opens a prefilled issue on GitHub when you click it.
 
 ## How new tool READMEs are written
 
