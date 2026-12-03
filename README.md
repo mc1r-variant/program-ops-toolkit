@@ -1,19 +1,19 @@
 # Program Ops Toolkit
 
-Small, practical tools at the intersection of program management, operations, and product management: getting the right message to the right people, deciding what fits, and making change stick. This work-in-progress toolkit is a way to apply my background in program and project management and operations while building my product management skills.
+Small, practical tools at the intersection of program management, operations, and product management: getting the right message to the right people, deciding what fits, and making change stick.
 
 **[Open the toolkit →](https://mc1r-variant.github.io/program-ops-toolkit/)**
 
 ## A flow for product decisions
 
-From a stakeholder's request to a recorded decision. Each tool works on its own, and they are designed to be used in this order.
+From a stakeholder's request to a recorded decision. Each tool works on its own and follows the flow below.
 
 | Step | Tool | Problem addressed | Try it |
 |---|---|---|---|
-| 1 | **Request to Problem** | Stakeholders ask for solutions, not the underlying problem. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/request-to-problem/) · [Docs](docs/request-to-problem/) |
-| 2 | **The Cut Line** | Teams have more requests or ideas than available time | [Open](https://mc1r-variant.github.io/program-ops-toolkit/the-cut-line/) · [Docs](docs/the-cut-line/) |
-| 3 | **Assumption Board** | Important assumptions are not tested before work begins | *Coming soon* |
-| 4 | **Decision Log** | The reason for decisions disappears over time| *Coming soon* |
+| 1 | **Request Brief** | Stakeholders ask for solutions, not the underlying problem. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/request-to-problem/) · [Docs](docs/request-to-problem/) |
+| 2 | **The Cut Line** | Teams have more requests or ideas than available time. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/the-cut-line/) · [Docs](docs/the-cut-line/) |
+| 3 | **Assumption Board** | Important assumptions are not tested before work begins. | *Coming soon* |
+| 4 | **Decision Log** | The reason for decisions disappears over time. | *Coming soon* |
 
 ## More tools
 
@@ -24,10 +24,9 @@ From a stakeholder's request to a recorded decision. Each tool works on its own,
 
 ## Why this exists
 
-I come to this work from program and project management and operations, where I’ve focused on helping people navigate complex work, clarify what needs to happen, and make change stick. I’m now building my product management skills, and this toolkit is a way to explore where those disciplines meet: understanding needs, deciding what to focus on, testing assumptions, and helping teams act on decisions.
+I come to this work from program and project management and operations, where I have focused on helping people navigate complex work, clarify what needs to happen, and make change stick. I am now building my product management skills, and this toolkit is a way to explore where those disciplines meet: understanding needs, deciding what to focus on, testing assumptions, and helping teams act on decisions.
 
-Each tool starts with a practical problem from program, project, or operations work. I design and build small tools to explore a useful approach, then review and test what I’ve made. This is a work in progress—part toolkit, part hands-on learning project—and I’m sharing what I learn as I go.
-
+Each tool starts with a practical problem from program, project, or operations work. I design and build small tools to explore a useful approach, then review and test what I have made. This is a work in progress: part toolkit, part hands-on learning project.
 
 ## License
 
