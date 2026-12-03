@@ -24,7 +24,7 @@ From a stakeholder's request to a recorded decision. Each tool works on its own,
 
 ## Why this exists
 
- come to this work from program and project management and operations, where I’ve focused on helping people navigate complex work, clarify what needs to happen, and make change stick. I’m now building my product management skills, and this toolkit is a way to explore where those disciplines meet: understanding needs, deciding what to focus on, testing assumptions, and helping teams act on decisions.
+I come to this work from program and project management and operations, where I’ve focused on helping people navigate complex work, clarify what needs to happen, and make change stick. I’m now building my product management skills, and this toolkit is a way to explore where those disciplines meet: understanding needs, deciding what to focus on, testing assumptions, and helping teams act on decisions.
 
 Each tool starts with a practical problem from program, project, or operations work. I design and build small tools to explore a useful approach, then review and test what I’ve made. This is a work in progress—part toolkit, part hands-on learning project—and I’m sharing what I learn as I go.
 
