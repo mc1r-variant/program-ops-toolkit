@@ -8,7 +8,7 @@ Small, practical tools at the intersection of program management, operations, an
 
 From a stakeholder's request to a recorded decision. Each tool works on its own, and they are designed to be used in this order.
 
-| Step | Tool | Problem it addresses | Try it |
+| Step | Tool | Problem addressed | Try it |
 |---|---|---|---|
 | 1 | **Request to Problem** | Stakeholders ask for solutions, not the underlying problem. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/request-to-problem/) · [Docs](docs/request-to-problem/) |
 | 2 | **The Cut Line** | Teams have more requests or ideas than available time | [Open](https://mc1r-variant.github.io/program-ops-toolkit/the-cut-line/) · [Docs](docs/the-cut-line/) |
