@@ -10,10 +10,10 @@ From a stakeholder's request to a recorded decision. Each tool works on its own,
 
 | Step | Tool | Problem it addresses | Try it |
 |---|---|---|---|
-| 1 | **Request to Problem** | People ask for solutions, not problems, and it's hard to ask questions or say no without sounding dismissive. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/request-to-problem/) · [Docs](docs/request-to-problem/) |
-| 2 | **The Cut Line** | Teams have more ideas than time, and a ranked list with no limit hides what you're choosing not to do. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/the-cut-line/) · [Docs](docs/the-cut-line/) |
-| 3 | **Assumption Board** | Assumptions go untested until it's too late. | *Coming soon* |
-| 4 | **Decision Log** | The reasoning behind a decision is gone by the time someone asks. | *Coming soon* |
+| 1 | **Request to Problem** | Stakeholders ask for solutions, not the underlying problem. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/request-to-problem/) · [Docs](docs/request-to-problem/) |
+| 2 | **The Cut Line** | Teams have more requests or ideas than available time | [Open](https://mc1r-variant.github.io/program-ops-toolkit/the-cut-line/) · [Docs](docs/the-cut-line/) |
+| 3 | **Assumption Board** | Important assumptions are not tested before work begins | *Coming soon* |
+| 4 | **Decision Log** | The reason for decisions disappears over time| *Coming soon* |
 
 ## More tools
 
