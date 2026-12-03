@@ -36,7 +36,7 @@
 
   var EXAMPLE = {
     request: 'Can you add a dashboard to the app?',
-    asker: 'Priya',
+    asker: 'Ada',
     who: 'Account managers who prepare for customer calls',
     goal: 'Prepare for a customer call without opening five different tools',
     today: 'They copy numbers from several tools into a spreadsheet by hand',
