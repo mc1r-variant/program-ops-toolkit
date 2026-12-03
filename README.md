@@ -1,6 +1,6 @@
 # Program Ops Toolkit
 
-Small, working tools for the unglamorous parts of program and operations work: getting the right message to the right people, deciding what fits, and making change stick.
+Small, practical tools at the intersection of program management, operations, and product management: getting the right message to the right people, deciding what fits, and making change stick. This work-in-progress toolkit is a way to apply my background in program and project management and operations while building my product management skills.
 
 **[Open the toolkit →](https://mc1r-variant.github.io/program-ops-toolkit/)**
 
