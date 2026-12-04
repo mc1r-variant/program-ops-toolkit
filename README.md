@@ -10,9 +10,9 @@ From a stakeholder's request to a recorded decision. Each tool works on its own 
 
 | Step | Tool | Problem addressed | Try it |
 |---|---|---|---|
-| 1 | **Request Brief** | Stakeholders ask for solutions, not the underlying problem. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/request-to-problem/) · [Docs](docs/request-to-problem/) |
-| 2 | **The Cut Line** | Teams have more requests or ideas than available time. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/the-cut-line/) · [Docs](docs/the-cut-line/) |
-| 3 | **Assumption Board** | Important assumptions are not tested before work begins. | *Coming soon* |
+| 1 | **Request Brief** | Produces a reusable summary and next-step recommendation | [Open](https://mc1r-variant.github.io/program-ops-toolkit/request-to-problem/) · [Docs](docs/request-to-problem/) |
+| 2 | **Problem Intake** | Emphasizes formal intake and triage | [Open](https://mc1r-variant.github.io/program-ops-toolkit/the-cut-line/) · [Docs](docs/the-cut-line/) |
+| 3 | **Request Triage** | Emphasized deciding what to do next| *Coming soon* |
 | 4 | **Decision Log** | The reason for decisions disappears over time. | *Coming soon* |
 
 ## More tools
