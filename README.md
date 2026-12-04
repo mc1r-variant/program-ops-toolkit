@@ -11,7 +11,7 @@ From a stakeholder's request to a recorded decision. Each tool works on its own 
 | Step | Tool | Problem addressed | Try it |
 |---|---|---|---|
 | 1 | **Request Brief** | Produces a reusable summary and next-step recommendation | [Open](https://mc1r-variant.github.io/program-ops-toolkit/request-to-problem/) · [Docs](docs/request-to-problem/) |
-| 2 | **Problem Intake** | Emphasizes formal intake and triage | [Open](https://mc1r-variant.github.io/program-ops-toolkit/the-cut-line/) · [Docs](docs/the-cut-line/) |
+| 2 | **The Cut Line** | Teams have more ideas than time, and a ranked list with no limit hides what you're choosing not to do. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/the-cut-line/) · [Docs](docs/the-cut-line/) |
 | 3 | **Request Triage** | Emphasized deciding what to do next| *Coming soon* |
 | 4 | **Decision Log** | The reason for decisions disappears over time. | *Coming soon* |
 
