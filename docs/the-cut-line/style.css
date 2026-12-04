@@ -80,3 +80,8 @@ input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);
 .more p{max-width:60ch}
 footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
 .empty{color:var(--muted);padding:18px;border:1px dashed var(--line);border-radius:10px;list-style:none}
+.next p{margin:0 0 12px}
+.next p:last-child{margin-bottom:0}
+.btn-link{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;
+  font-weight:600;padding:11px 20px;border-radius:8px;min-height:46px}
+.btn-link:hover{filter:brightness(1.08)}

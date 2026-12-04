@@ -4,7 +4,7 @@ Someone asked for something. Turn that request into a reusable brief before deci
 
 **[Open the tool →](https://mc1r-variant.github.io/program-ops-toolkit/request-to-problem/)**
 
-This is step 1 of a four-step flow: **Request Brief** → [The Cut Line](../the-cut-line/) → Assumption Board (coming soon) → Decision Log (coming soon).
+This is step 1 of a four-step flow: **Request to Problem** → [The Cut Line](../the-cut-line/) → [Assumption Board](../assumption-board/) → [Decision Log](../decision-log/).
 
 ## Challenge
 

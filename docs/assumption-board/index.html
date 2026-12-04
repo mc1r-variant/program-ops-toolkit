@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assumption Board</title>
+<meta name="description" content="Every plan rests on things you are taking for granted. List them, find the ones that could hurt you most, and check those first.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../">&larr; Program Ops Toolkit</a> &middot; Step 3 of 4 &middot; <a href="../the-cut-line/">Back to The Cut Line</a></p>
+
+  <h1>Assumption Board</h1>
+  <p class="lede">Every plan rests on things you are taking for granted. List them, find the ones that could hurt you most, and check those first.</p>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How it works</h2>
+    <ol class="steps">
+      <li><strong>Write down what you are assuming.</strong> For each one, say how bad it would be if you are wrong, and how sure you are.</li>
+      <li><strong>See what is riskiest.</strong> The board puts the shaky, high-stakes ones at the top.</li>
+      <li><strong>Check the top ones cheaply.</strong> Note the quickest way to find out, who will do it, and by when.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="addTitle" class="panel">
+    <h2 id="addTitle"><span id="formHeading">1. What are you taking for granted?</span></h2>
+    <form id="addForm" novalidate>
+      <div class="form-grid">
+        <div class="span2">
+          <label for="name">The assumption</label>
+          <input id="name" type="text" maxlength="140" autocomplete="off" placeholder="e.g. Account managers will actually use a dashboard">
+        </div>
+        <div>
+          <label for="impact">If you are wrong, how bad is it?</label>
+          <select id="impact"></select>
+        </div>
+        <div>
+          <label for="sure">How sure are you?</label>
+          <select id="sure"></select>
+        </div>
+        <div class="span2">
+          <label for="test">Cheapest way to find out <span class="opt">(optional)</span></label>
+          <input id="test" type="text" maxlength="160" autocomplete="off" placeholder="e.g. Show a mock-up to five account managers">
+        </div>
+        <div>
+          <label for="owner">Who will check? <span class="opt">(optional)</span></label>
+          <input id="owner" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Priya">
+        </div>
+        <div>
+          <label for="due">Check by <span class="opt">(optional)</span></label>
+          <input id="due" type="date">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn" id="submitBtn">Add to the board</button>
+        <button type="button" class="btn-quiet" id="cancelEdit" hidden>Cancel</button>
+        <span id="formMsg" class="msg" role="alert"></span>
+      </div>
+    </form>
+  </section>
+
+  <section aria-labelledby="listTitle">
+    <h2 id="listTitle">2. Where to look first</h2>
+    <p id="summary" class="summary" role="status" aria-live="polite"></p>
+
+    <div id="mapWrap" class="map-wrap">
+      <table id="map" class="map"></table>
+      <p class="hint">Rows: how bad it is if you are wrong. Columns: how sure you are. Numbers match the list below. Top left is the danger zone.</p>
+    </div>
+
+    <ol id="list" class="list"></ol>
+
+    <div id="checkedWrap" hidden>
+      <h3 class="group-title">Already checked</h3>
+      <ol id="checkedList" class="list"></ol>
+      <p id="wrongNote" class="note-box" hidden>Something turned out to be wrong? Write down what you will change in the <a href="../decision-log/">Decision Log</a>.</p>
+    </div>
+
+    <div class="toolbar actions">
+      <button type="button" id="copy" class="btn-quiet">Copy as text</button>
+      <button type="button" id="loadExample" class="btn-quiet">Load an example</button>
+      <button type="button" id="clearAll" class="btn-quiet">Clear all</button>
+      <span id="copyStatus" class="msg" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="panel next" aria-labelledby="nextTitle">
+    <h2 id="nextTitle">What comes next</h2>
+    <p>Once you have checked the shaky ones, write down what you decided and why.</p>
+    <p><a class="btn-link" href="../decision-log/">Go to the Decision Log &rarr;</a></p>
+  </section>
+
+  <details class="more">
+    <summary>How is the order decided?</summary>
+    <p>Each assumption gets a risk score: how bad it is if you are wrong, multiplied by how unsure you are. A guess that could sink the whole idea scores highest. A small thing you have solid evidence for scores lowest.</p>
+    <ul>
+      <li><strong>Test first:</strong> the shaky, high-stakes ones.</li>
+      <li><strong>Test soon:</strong> worth checking, not urgent.</li>
+      <li><strong>Low worry:</strong> small stakes, or you already have good evidence.</li>
+    </ul>
+    <p>Once you mark something as checked, it moves out of the ranking, and the next riskiest one moves up. When you learn something new, change the &ldquo;how sure&rdquo; answer and watch it move.</p>
+    <p>The scores are a guide for where to look first. They are your own judgment written down, so they are only as good as your honesty about how sure you are.</p>
+  </details>
+
+  <footer>
+    Everything stays in your browser. Nothing is sent anywhere. Part of the <a href="../">Program Ops Toolkit</a>.
+  </footer>
+  <noscript><p class="msg">This tool needs JavaScript to run.</p></noscript>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

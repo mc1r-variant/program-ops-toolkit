@@ -12,8 +12,8 @@ From a stakeholder's request to a recorded decision. Each tool works on its own 
 |---|---|---|---|
 | 1 | **Request Brief** | Produces a reusable summary and next-step recommendation | [Open](https://mc1r-variant.github.io/program-ops-toolkit/request-to-problem/) · [Docs](docs/request-to-problem/) |
 | 2 | **The Cut Line** | Teams have more ideas than time, and a ranked list with no limit hides what you're choosing not to do. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/the-cut-line/) · [Docs](docs/the-cut-line/) |
-| 3 | **Assumption Board** | Assumptions go untested until it's too late.| *Coming soon* |
-| 4 | **Decision Log** | The reason for decisions disappears over time. | *Coming soon* |
+| 3 | **Assumption Board** | Plans depend on unchecked assumptions, and the risky ones get discovered too late. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/assumption-board/) · [Docs](docs/assumption-board/) |
+| 4 | **Decision Log** | The reasoning behind a decision is gone by the time someone asks. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/decision-log/) · [Docs](docs/decision-log/) |
 
 ## More tools
 
