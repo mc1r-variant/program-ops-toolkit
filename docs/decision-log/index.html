@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Log</title>
+<meta name="description" content="Write down what you decided and why, so the reasoning is still there when someone asks. Come back for a second look when it is time.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../">&larr; Program Ops Toolkit</a> &middot; Step 4 of 4 &middot; <a href="../assumption-board/">Back to Assumption Board</a></p>
+
+  <h1>Decision Log</h1>
+  <p class="lede">Write down what you decided and why, so the reasoning is still there when someone asks. Come back for a second look when it is time.</p>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How it works</h2>
+    <ol class="steps">
+      <li><strong>Record the decision</strong>, who owns it, and why you made it.</li>
+      <li><strong>Say how hard it would be to undo,</strong> and pick a date to look at it again.</li>
+      <li><strong>Come back later.</strong> Decisions that are due for a second look rise to the top.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="addTitle" class="panel">
+    <h2 id="addTitle"><span id="formHeading">1. What did you decide?</span></h2>
+    <form id="addForm" novalidate>
+      <div class="form-grid">
+        <div class="span2">
+          <label for="decision">The decision</label>
+          <input id="decision" type="text" maxlength="160" autocomplete="off" placeholder="e.g. Start with a weekly summary email instead of a full dashboard">
+        </div>
+        <div class="span2">
+          <label for="why">Why? <span class="opt">(the reasons, in a sentence or two)</span></label>
+          <textarea id="why" rows="2" maxlength="400" placeholder="e.g. Account managers already live in email, and a summary is cheap to try first."></textarea>
+        </div>
+        <div class="span2">
+          <label for="considered">What else did you consider? <span class="opt">(optional)</span></label>
+          <textarea id="considered" rows="2" maxlength="300" placeholder="e.g. A full dashboard, or a shared spreadsheet"></textarea>
+        </div>
+        <div class="span2">
+          <label for="change">What would change your mind? <span class="opt">(optional)</span></label>
+          <input id="change" type="text" maxlength="200" autocomplete="off" placeholder="e.g. If fewer than half of them open the email">
+        </div>
+        <div>
+          <label for="owner">Who owns it? <span class="opt">(optional)</span></label>
+          <input id="owner" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Priya">
+        </div>
+        <div>
+          <label for="decidedOn">Date decided</label>
+          <input id="decidedOn" type="date">
+        </div>
+        <div class="span2">
+          <label for="undo">How hard is it to undo?</label>
+          <select id="undo"></select>
+        </div>
+        <div class="span2">
+          <label for="review">Look at it again on <span class="opt">(optional)</span></label>
+          <div class="review-row">
+            <input id="review" type="date">
+            <div class="chips" role="group" aria-label="Quick review dates">
+              <button type="button" class="chip" data-months="1">In 1 month</button>
+              <button type="button" class="chip" data-months="3">In 3 months</button>
+              <button type="button" class="chip" data-months="6">In 6 months</button>
+            </div>
+          </div>
+          <p class="hint">Decisions are made with what you knew at the time. A date makes sure someone checks whether they still hold.</p>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn" id="submitBtn">Save decision</button>
+        <button type="button" class="btn-quiet" id="cancelEdit" hidden>Cancel</button>
+        <span id="formMsg" class="msg" role="alert"></span>
+      </div>
+    </form>
+  </section>
+
+  <section aria-labelledby="listTitle">
+    <h2 id="listTitle">2. Your decisions</h2>
+    <p id="summary" class="summary" role="status" aria-live="polite"></p>
+
+    <div id="searchWrap" class="search" hidden>
+      <label for="search">Search your decisions</label>
+      <input id="search" type="text" maxlength="80" autocomplete="off" placeholder="Search by words, or by owner">
+    </div>
+
+    <div id="dueWrap" hidden>
+      <h3 class="group-title">Due for a second look</h3>
+      <ol id="dueList" class="list"></ol>
+    </div>
+
+    <h3 class="group-title" id="restTitle" hidden>Everything else</h3>
+    <ol id="list" class="list"></ol>
+
+    <div class="toolbar actions">
+      <button type="button" id="copyAll" class="btn-quiet">Copy all as text</button>
+      <button type="button" id="loadExample" class="btn-quiet">Load an example</button>
+      <button type="button" id="clearAll" class="btn-quiet">Clear all</button>
+      <span id="copyStatus" class="msg" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="panel next" aria-labelledby="nextTitle">
+    <h2 id="nextTitle">That is the whole flow</h2>
+    <p>Next request on your desk? Start again with Request to Problem.</p>
+    <p><a class="btn-link" href="../request-to-problem/">Go to Request to Problem &rarr;</a></p>
+  </section>
+
+  <details class="more">
+    <summary>Why keep a decision log?</summary>
+    <p>People forget why a decision was made, and then they either re-argue it or follow it long after it stopped making sense. A short record of the reasons, the alternatives, and what would change your mind makes both of those less likely.</p>
+    <p><strong>How hard is it to undo?</strong> Easy-to-undo decisions can be made quickly and checked later. Hard-to-undo ones deserve more care before you commit.</p>
+    <p><strong>Due for a second look</strong> means the date you picked has arrived. It stays at the top until you confirm the decision still holds (the button sets a new date three months out, or you can pick your own with Edit), or you mark it replaced or dropped.</p>
+  </details>
+
+  <footer>
+    Everything stays in your browser. Nothing is sent anywhere. Part of the <a href="../">Program Ops Toolkit</a>.
+  </footer>
+  <noscript><p class="msg">This tool needs JavaScript to run.</p></noscript>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
