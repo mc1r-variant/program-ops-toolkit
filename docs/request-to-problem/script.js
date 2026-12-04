@@ -100,7 +100,7 @@
     ['explore','learn','defer'].forEach(function(k){$('dec-'+k).checked=a.effective===k;$('tag-'+k).textContent=a.suggestion===k?'Suggested':'';}); $('useSuggestion').hidden=!(state.decision&&state.decision!==a.suggestion);
     var dl=$('summary');dl.textContent='';briefRows(a).forEach(function(r){dl.appendChild(el('dt',null,r[0]));dl.appendChild(el('dd',r[1]?null:'unknown',r[1]||'Not known yet'));}); $('reply').textContent=replyText(a);
     var nextText;if(a.effective==='explore')nextText=a.rating?'Add this brief to The Cut Line as a triage item. The suggested rating is "'+RATING[a.rating]+'"; review it with your team. Effort is left blank because this tool cannot estimate delivery work.':'Add this brief to The Cut Line once reach and impact are known.';else if(a.effective==='learn')nextText='Send the questions, then update the brief as you learn. The suggested next step will update.';else nextText='Copy the brief and keep it with deferred work so it can be revisited.';
-    $('nextText').textContent=nextText; $('nextLink').hidden=a.effective!=='explore'; $('nextLink').href=handoffUrl(a);
+    $('nextText').textContent=nextText; $('nextLink').hidden=a.effective!=='explore'; var nl=$('nextLink').querySelector('a'); if(nl) nl.href=handoffUrl(a);
   }
   function handoffUrl(a){var url=new URL('../the-cut-line/',window.location.href);url.searchParams.set('request',val('goal')||val('request'));if(a.rating)url.searchParams.set('rating',String(a.rating));return url.toString();}
   function fillForm(){FIELDS.forEach(function(k){$(k).value=state[k];});}

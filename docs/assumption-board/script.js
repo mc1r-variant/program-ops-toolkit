@@ -286,6 +286,50 @@
     return li;
   }
 
+  // Out: checked assumptions travel to the Decision Log as a ?why= note.
+  function updateHandoff(done) {
+    var url = new URL('../decision-log/', window.location.href);
+    if (done.length) {
+      var why = done.slice(0, 3).map(function (it) {
+        return (it.status === 'wrong' ? 'Turned out wrong: ' : 'Checked and true: ') + it.name;
+      }).join('. ');
+      url.searchParams.set('why', why.slice(0, 300));
+    }
+    $('toDecision').href = url.toString();
+    $('nextCarry').textContent = done.length
+      ? 'We will carry over what you checked (' + done.length + ') as the reason for your decision.'
+      : 'Nothing is checked yet. You can still go on and write the decision yourself.';
+  }
+
+  // In: ideas from The Cut Line arrive as ?idea= params and become one-click starters.
+  function readIncoming() {
+    var params;
+    try { params = new URLSearchParams(window.location.search); } catch (e) { return; }
+    var ideas = params.getAll('idea').map(function (v) { return v.replace(/\s+/g, ' ').trim().slice(0, 80); })
+      .filter(Boolean).slice(0, 5);
+    if (!ideas.length) return;
+    $('carryText').textContent = 'From The Cut Line: ' + ideas.length + ' ' + (ideas.length === 1 ? 'idea' : 'ideas') +
+      ' made the cut. Pick one, then finish the sentence: what are you taking for granted about it?';
+    var chips = $('carryChips');
+    chips.textContent = '';
+    ideas.forEach(function (idea) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn-quiet';
+      b.textContent = idea;
+      b.addEventListener('click', function () {
+        $('name').value = ('For \u201c' + idea + '\u201d, we assume ').slice(0, 140);
+        $('name').focus();
+      });
+      li.appendChild(b);
+      chips.appendChild(li);
+    });
+    $('carry').hidden = false;
+    try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+  }
+  $('carryDismiss').addEventListener('click', function () { $('carry').hidden = true; });
+
   function render(focus) {
     var list = active();
     var done = checked();
@@ -306,6 +350,7 @@
     cl.textContent = '';
     done.forEach(function (it, i) { cl.appendChild(buildCard(it, i, true)); });
     $('wrongNote').hidden = !done.some(function (it) { return it.status === 'wrong'; });
+    updateHandoff(done);
 
     if (focus) {
       var t = document.querySelector('[data-id="' + focus.id + '"][data-kind="' + focus.kind + '"]');
@@ -475,6 +520,7 @@
   fillSelect('sure', SURE, 'guess');
   load();
   render();
+  readIncoming();
 
   // Exposed only so the logic can be tested from a script.
   window.__ab = {

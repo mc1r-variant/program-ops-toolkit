@@ -9,7 +9,8 @@
 </head>
 <body>
 <main>
-  <p class="back"><a href="../">&larr; Program Ops Toolkit</a> &middot; Step 3 of 4 &middot; <a href="../the-cut-line/">Back to The Cut Line</a></p>
+  <p class="back"><a href="../">&larr; Program Ops Toolkit</a></p>
+  <nav class="flow" aria-label="The four steps"><ol><li><a href="../request-to-problem/">Request Brief</a></li><li><a href="../the-cut-line/">The Cut Line</a></li><li class="cur"><a href="../assumption-board/" aria-current="step">Assumption Board</a></li><li><a href="../decision-log/">Decision Log</a></li></ol></nav>
 
   <h1>Assumption Board</h1>
   <p class="lede">Every plan rests on things you are taking for granted. List them, find the ones that could hurt you most, and check those first.</p>
@@ -22,6 +23,12 @@
       <li><strong>Check the top ones cheaply.</strong> Note the quickest way to find out, who will do it, and by when.</li>
     </ol>
   </section>
+
+  <div id="carry" class="carry" hidden>
+    <p id="carryText"></p>
+    <ul id="carryChips" class="chips"></ul>
+    <button type="button" id="carryDismiss" class="btn-quiet">Dismiss</button>
+  </div>
 
   <section aria-labelledby="addTitle" class="panel">
     <h2 id="addTitle"><span id="formHeading">1. What are you taking for granted?</span></h2>
@@ -88,7 +95,8 @@
   <section class="panel next" aria-labelledby="nextTitle">
     <h2 id="nextTitle">What comes next</h2>
     <p>Once you have checked the shaky ones, write down what you decided and why.</p>
-    <p><a class="btn-link" href="../decision-log/">Go to the Decision Log &rarr;</a></p>
+    <p id="nextCarry" class="hint"></p>
+    <p><a id="toDecision" class="btn-link" href="../decision-log/">Go to the Decision Log &rarr;</a></p>
   </section>
 
   <details class="more">

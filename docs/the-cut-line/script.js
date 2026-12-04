@@ -237,6 +237,7 @@
     if (c.hasCapacity && c.cut === c.list.length && c.list.length > 0) list.appendChild(buildCutline(c));
 
     $('summary').textContent = summaryText(c);
+    updateHandoff(c);
     $('orderStatus').textContent = state.mode === 'auto'
       ? 'Order: best value for the effort first'
       : 'Order: set by you';
@@ -250,6 +251,37 @@
       if (target) target.focus();
     }
   }
+
+  // ---------- handoffs ----------
+  // Out: ideas that made the cut travel to the Assumption Board as ?idea= params.
+  function updateHandoff(c) {
+    var ideas = (c.hasCapacity ? c.list.slice(0, c.cut) : c.list).slice(0, 5);
+    var url = new URL('../assumption-board/', window.location.href);
+    ideas.forEach(function (it) { url.searchParams.append('idea', it.name); });
+    $('toAssumptions').href = url.toString();
+    $('nextCarry').textContent = ideas.length
+      ? 'We will carry over ' + ideas.length + ' ' + plural(ideas.length, 'idea', 'ideas') + (c.hasCapacity ? ' that made the cut' : '') + ' so you can write down what each one assumes.'
+      : 'Nothing made the cut yet, so you will start with a blank board.';
+  }
+
+  // In: the Request Brief sends ?request= and ?rating= to pre-fill the add form.
+  function readIncoming() {
+    var params;
+    try { params = new URLSearchParams(window.location.search); } catch (e) { return; }
+    var req = (params.get('request') || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var rating = parseInt(params.get('rating'), 10);
+    if (!req) return;
+    $('name').value = req;
+    var hasRating = rating >= 1 && rating <= 5;
+    if (hasRating) $('value').value = String(rating);
+    $('carryText').textContent = 'Carried over from your Request Brief: \u201c' + req + '\u201d' +
+      (hasRating ? ', rated \u201c' + valueLabel(rating) + '\u201d' : '') +
+      '. Add how many days of work it would take, then add it to the list.';
+    $('carry').hidden = false;
+    $('days').focus();
+    try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+  }
+  $('carryDismiss').addEventListener('click', function () { $('carry').hidden = true; });
 
   // ---------- actions ----------
   function findItem(id) {
@@ -414,6 +446,7 @@
   load();
   $('capacity').value = String(state.capacity);
   render();
+  readIncoming();
 
   // Exposed only so the logic can be tested from a script.
   window.__cutLine = { compute: compute, exportText: exportText, getState: function () { return state; } };

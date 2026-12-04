@@ -481,6 +481,21 @@
   load();
   resetForm();
   render();
+  readIncoming();
+
+  // In: the Assumption Board sends ?why= with what was checked. It pre-fills the reason only.
+  function readIncoming() {
+    var params;
+    try { params = new URLSearchParams(window.location.search); } catch (e) { return; }
+    var why = (params.get('why') || '').replace(/\s+/g, ' ').trim().slice(0, 400);
+    if (!why) return;
+    $('why').value = why;
+    $('carryText').textContent = 'Carried over from your Assumption Board: what you checked is filled in as the reason. Now write what you decided.';
+    $('carry').hidden = false;
+    $('decision').focus();
+    try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+  }
+  $('carryDismiss').addEventListener('click', function () { $('carry').hidden = true; });
 
   // Exposed only so the logic can be tested from a script.
   window.__dl = {

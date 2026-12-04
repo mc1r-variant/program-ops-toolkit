@@ -4,7 +4,7 @@ Every plan rests on things you are taking for granted. List them, find the ones 
 
 **[Open the tool →](https://mc1r-variant.github.io/program-ops-toolkit/assumption-board/)**
 
-This is step 3 of a four-step flow: [Request to Problem](../request-to-problem/) → [The Cut Line](../the-cut-line/) → **Assumption Board** → [Decision Log](../decision-log/).
+This is step 3 of a four-step flow: [Request Brief](../request-to-problem/) → [The Cut Line](../the-cut-line/) → **Assumption Board** → [Decision Log](../decision-log/).
 
 ## Challenge
 

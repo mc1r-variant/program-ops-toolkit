@@ -85,3 +85,14 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
 .btn-link{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;
   font-weight:600;padding:11px 20px;border-radius:8px;min-height:46px}
 .btn-link:hover{filter:brightness(1.08)}
+
+.carry{display:flex;gap:.75rem;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--accent,#2b6cb0);border-radius:8px;padding:.75rem 1rem;margin:0 0 1rem}
+.carry[hidden]{display:none}
+.carry p{margin:0}
+
+.flow ol{list-style:none;margin:.75rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.flow li{counter-increment:fl;font-size:.85rem}
+.flow ol{counter-reset:fl}
+.flow li a{display:inline-block;padding:.25rem .6rem;border:1px solid var(--accent);border-radius:999px;text-decoration:none}
+.flow li a::before{content:counter(fl) ". "}
+.flow li.cur a{background:var(--accent);color:var(--accent-ink);font-weight:600}
