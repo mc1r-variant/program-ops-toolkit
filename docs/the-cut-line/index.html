@@ -9,7 +9,8 @@
 </head>
 <body>
 <main>
-  <p class="back"><a href="../">&larr; Program Ops Toolkit</a> &middot; Step 2 of 4 &middot; <a href="../request-to-problem/">Back to Request Brief</a></p>
+  <p class="back"><a href="../">&larr; Program Ops Toolkit</a></p>
+  <nav class="flow" aria-label="The four steps"><ol><li><a href="../request-to-problem/">Request Brief</a></li><li class="cur"><a href="../the-cut-line/" aria-current="step">The Cut Line</a></li><li><a href="../assumption-board/">Assumption Board</a></li><li><a href="../decision-log/">Decision Log</a></li></ol></nav>
   <h1>The Cut Line</h1>
   <p class="lede">You can't do everything. List what you'd like to do, say how much time you have, and see what makes the cut.</p>
 
@@ -21,6 +22,11 @@
       <li><strong>Look at the line.</strong> Everything above it fits. Everything below waits for next time.</li>
     </ol>
   </section>
+
+  <div id="carry" class="carry" role="status" hidden>
+    <p id="carryText"></p>
+    <button type="button" id="carryDismiss" class="btn-quiet">Dismiss</button>
+  </div>
 
   <section aria-labelledby="capTitle" class="panel">
     <h2 id="capTitle">1. How much time do you have?</h2>
@@ -75,7 +81,8 @@
   <section class="panel next" aria-labelledby="nextTitle">
     <h2 id="nextTitle">What comes next</h2>
     <p>Before you build what made the cut, write down what you are assuming and check the shaky ones first.</p>
-    <p><a class="btn-link" href="../assumption-board/">Go to the Assumption Board &rarr;</a></p>
+    <p id="nextCarry" class="hint"></p>
+    <p><a id="toAssumptions" class="btn-link" href="../assumption-board/">Go to the Assumption Board &rarr;</a></p>
   </section>
 
   <details class="more">

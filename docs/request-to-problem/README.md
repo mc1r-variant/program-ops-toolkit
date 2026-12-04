@@ -4,7 +4,7 @@ Someone asked for something. Turn that request into a reusable brief before deci
 
 **[Open the tool →](https://mc1r-variant.github.io/program-ops-toolkit/request-to-problem/)**
 
-This is step 1 of a four-step flow: **Request to Problem** → [The Cut Line](../the-cut-line/) → [Assumption Board](../assumption-board/) → [Decision Log](../decision-log/).
+This is step 1 of a four-step flow: **Request Brief** → [The Cut Line](../the-cut-line/) → [Assumption Board](../assumption-board/) → [Decision Log](../decision-log/).
 
 ## Challenge
 
@@ -57,12 +57,12 @@ These are loose inspirations, not faithful implementations of any one method:
 - **Discovery is distinct from delivery.** Explore further means investigate or test assumptions, not approve a build.
 - **Success is explicit.** The brief asks what change would show that the underlying problem is solved.
 - **Timing is visible but not a promise.** A known date or event informs triage; an optional review date helps deferred work stay visible.
-- **The Cut Line handoff** pre-fills the problem/request and suggested rating. Effort remains blank because this tool cannot estimate delivery work.
+- **The Cut Line handoff** carries the problem (or the request) and the suggested rating into The Cut Line through the link. Nothing is stored or sent anywhere; the link just pre-fills the form. Effort stays blank because this tool cannot estimate delivery work.
 - **Not included yet:** multi-request portfolio management, team sharing, and a formal response-time SLA.
 
 ## Privacy
 
-Everything runs in your browser. Inputs are saved in local storage and are not sent to a server. Existing saved Request to Problem answers are migrated locally when the renamed tool is first opened.
+Everything runs in your browser. Inputs are saved in local storage and are not sent to a server. Existing saved answers from the earlier Request to Problem version are migrated locally when the renamed tool is first opened.
 
 ## License
 

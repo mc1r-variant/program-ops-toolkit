@@ -9,7 +9,8 @@
 </head>
 <body>
 <main>
-  <p class="back"><a href="../">&larr; Program Ops Toolkit</a> &middot; Step 4 of 4 &middot; <a href="../assumption-board/">Back to Assumption Board</a></p>
+  <p class="back"><a href="../">&larr; Program Ops Toolkit</a></p>
+  <nav class="flow" aria-label="The four steps"><ol><li><a href="../request-to-problem/">Request Brief</a></li><li><a href="../the-cut-line/">The Cut Line</a></li><li><a href="../assumption-board/">Assumption Board</a></li><li class="cur"><a href="../decision-log/" aria-current="step">Decision Log</a></li></ol></nav>
 
   <h1>Decision Log</h1>
   <p class="lede">Write down what you decided and why, so the reasoning is still there when someone asks. Come back for a second look when it is time.</p>
@@ -22,6 +23,11 @@
       <li><strong>Come back later.</strong> Decisions that are due for a second look rise to the top.</li>
     </ol>
   </section>
+
+  <div id="carry" class="carry" role="status" hidden>
+    <p id="carryText"></p>
+    <button type="button" id="carryDismiss" class="btn-quiet">Dismiss</button>
+  </div>
 
   <section aria-labelledby="addTitle" class="panel">
     <h2 id="addTitle"><span id="formHeading">1. What did you decide?</span></h2>
@@ -103,8 +109,8 @@
 
   <section class="panel next" aria-labelledby="nextTitle">
     <h2 id="nextTitle">That is the whole flow</h2>
-    <p>Next request on your desk? Start again with Request to Problem.</p>
-    <p><a class="btn-link" href="../request-to-problem/">Go to Request to Problem &rarr;</a></p>
+    <p>Next request on your desk? Start again with a Request Brief.</p>
+    <p><a class="btn-link" href="../request-to-problem/">Start a new Request Brief &rarr;</a></p>
   </section>
 
   <details class="more">

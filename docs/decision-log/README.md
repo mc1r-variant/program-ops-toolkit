@@ -4,7 +4,7 @@ Write down what you decided and why, so the reasoning is still there when someon
 
 **[Open the tool →](https://mc1r-variant.github.io/program-ops-toolkit/decision-log/)**
 
-This is step 4 of a four-step flow: [Request to Problem](../request-to-problem/) → [The Cut Line](../the-cut-line/) → [Assumption Board](../assumption-board/) → **Decision Log**.
+This is step 4 of a four-step flow: [Request Brief](../request-to-problem/) → [The Cut Line](../the-cut-line/) → [Assumption Board](../assumption-board/) → **Decision Log**.
 
 ## Challenge
 
