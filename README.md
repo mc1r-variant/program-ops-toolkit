@@ -15,7 +15,7 @@ From a stakeholder's request to a recorded decision. Each tool works on its own 
 | 3 | **Assumption Board** | Plans depend on unchecked assumptions, and the risky ones get discovered too late. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/assumption-board/) · [Docs](docs/assumption-board/) |
 | 4 | **Decision Log** | The reasoning behind a decision is gone by the time someone asks. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/decision-log/) · [Docs](docs/decision-log/) |
 
-Further tracking: The core tools pass selected information between steps using links, while keeping data in the browser. For team-wide tracking, a future enhancement could let people turn a tool’s output into a GitHub issue and optionally add it to a project board. That would require explicit user submission and repository/project configuration; it is not currently implemented.
+**Further tracking**: The core tools pass selected information between steps using links, while keeping data in the browser. For team-wide tracking, a future enhancement could let people turn a tool’s output into a GitHub issue and optionally add it to a project board. That would require explicit user submission and repository/project configuration; it is not currently implemented.
 
 ## More tools
 
