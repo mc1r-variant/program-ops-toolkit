@@ -1,31 +1,29 @@
-# Request to Problem
+# Request Brief
 
-Someone asked for something. Before you say yes or no, find out what problem they are really trying to solve.
+Someone asked for something. Turn that request into a reusable brief before deciding whether to explore it, learn more, or defer it.
 
 **[Open the tool →](https://mc1r-variant.github.io/program-ops-toolkit/request-to-problem/)**
 
-This is step 1 of a four-step flow: **Request to Problem** → [The Cut Line](../the-cut-line/) → Assumption Board (coming soon) → Decision Log (coming soon).
+This is step 1 of a four-step flow: **Request Brief** → [The Cut Line](../the-cut-line/) → Assumption Board (coming soon) → Decision Log (coming soon).
 
 ## Challenge
 
-People rarely ask for a problem to be solved. They ask for a solution: "add a dashboard," "make it export to Excel," "we need a mobile app." Saying yes builds the wrong thing. Saying no feels dismissive. Asking questions can feel like stalling, partly because it's hard to know which questions to ask.
+People often ask for solutions rather than describing the problem. Saying yes too quickly can build the wrong thing, while saying no or asking questions can feel dismissive.
 
 ## What it does
 
-1. You write down the request the way it was asked.
-2. You answer a few plain questions: who has the problem, what they are trying to get done, what they do today, how you know it's real, how many people run into it, and how bad it is. Blank answers are fine.
-3. The tool shows what you know and what is still missing, suggests a next step, writes a short plain-language summary, and drafts a reply you can edit and send.
+1. Captures the original request and who made it.
+2. Frames who has the problem, what they are trying to accomplish, what they do today, and how success would look.
+3. Records evidence, reach, impact, timing, and an optional review date.
+4. Produces a copyable Request Brief and a draft stakeholder reply.
+5. Suggests one of three next steps: **Explore further**, **Learn before deciding**, or **Defer**.
 
-The three possible next steps are **Take it forward**, **Ask more questions first**, and **Not now**. The tool suggests one, and you can override it. The draft reply changes to match: a restatement of the problem, a short list of questions, or a respectful "not this round."
+## Outputs
 
-It's written for someone who has never used the words "discovery" or "problem statement."
-
-## Outcomes it gives you
-
-- A request turned into a problem you can describe in a few lines
-- A clear list of what you still don't know, with the questions already written
-- A reply that is easy to send, including when the answer is "not now"
-- A suggested rating you can carry into [The Cut Line](../the-cut-line/)
+- A plain-language brief to share or keep as an intake record
+- A specific list of unknowns and suggested questions
+- A suggested triage rating that can be carried into The Cut Line
+- A stakeholder response that reflects the selected next step
 
 ## How it decides
 
@@ -35,40 +33,36 @@ It's written for someone who has never used the words "discovery" or "problem st
 | **A team or group** | Nice to have | Important | Very important |
 | **Most of our users** | Helpful | Very important | Critical |
 
-That table gives the rating suggested for The Cut Line. It uses the same five labels The Cut Line uses.
+The suggestion rules are deliberately simple:
 
-The suggestion rules are deliberately few:
+- If who has the problem or what they are trying to do is unknown, suggest learning before deciding.
+- If one or two people are affected and the pain is mild, suggest deferring.
+- If evidence, reach, and impact are known, suggest exploring further.
+- Otherwise, list the specific information still missing.
 
-- Don't know **who** has the problem or **what they're trying to do** → ask more questions.
-- Only **one or two people** are affected and it's a **mild annoyance** → not now.
-- Real evidence (at least "a few people have mentioned it") plus a known number of people and how bad it is → take it forward.
-- Anything else → ask more questions, listing exactly what's missing.
-
-"What they do today" is helpful but not required, since "nothing" is a legitimate answer.
+A suggested rating is only a starting point. Timing, risk, strategy, customer commitments, and other context can change the decision. Exploring further is not a commitment to deliver a solution.
 
 ## Practices behind it
 
-These are loose inspirations, not a faithful implementation of any one method:
+These are loose inspirations, not faithful implementations of any one method:
 
-- **Change request evaluation (PMI).** Project management treats a request as something to assess before accepting, not an automatic task.
-- **Definition of ready (Agile).** Teams often agree an item should be understood well enough before it enters a backlog. The checklist is a small version of that.
-- **Jobs to be done.** "What are they trying to get done?" comes from that way of thinking about product problems.
-- **Evidence over opinion.** The "how do you know" question separates one loud request from something you've seen several times.
+- **Change request evaluation:** assess requests rather than accepting them automatically.
+- **Evidence over opinion:** distinguish firsthand evidence from a single request or anecdote.
+- **Jobs to be done:** understand what the affected person is trying to accomplish.
+- **Definition of ready:** make gaps visible before work is treated as ready.
 
-## Design choices, and what I'd test next
+## Design choices and what to test
 
-- **A suggestion, not a verdict.** Some requests matter for reasons a form can't see, like a key customer or a deadline. The override is there for that.
-- **The reply is half the product.** Asking questions and saying "not now" are the moments most people handle badly, so the draft is built in.
-- **Coarse answers on purpose.** Three levels for reach and for pain, instead of numbers nobody can justify.
-- **Not included yet:** handling several requests at once, filling in The Cut Line automatically, and sharing with a team. I'd test whether the questions feel natural to people outside product work, and whether the "not now" rule is too blunt.
-
-## Feedback wanted
-
-If you work in product or program management and you try it, I'd like to hear which question felt useless, which one is missing, and whether you'd actually send the drafted reply.
+- **The brief is the primary artifact.** It can be copied into an email, planning note, or decision record.
+- **Discovery is distinct from delivery.** Explore further means investigate or test assumptions, not approve a build.
+- **Success is explicit.** The brief asks what change would show that the underlying problem is solved.
+- **Timing is visible but not a promise.** A known date or event informs triage; an optional review date helps deferred work stay visible.
+- **The Cut Line handoff** pre-fills the problem/request and suggested rating. Effort remains blank because this tool cannot estimate delivery work.
+- **Not included yet:** multi-request portfolio management, team sharing, and a formal response-time SLA.
 
 ## Privacy
 
-Everything runs in your browser. What you type is saved in your browser's local storage and is never sent anywhere.
+Everything runs in your browser. Inputs are saved in local storage and are not sent to a server. Existing saved Request to Problem answers are migrated locally when the renamed tool is first opened.
 
 ## License
 
