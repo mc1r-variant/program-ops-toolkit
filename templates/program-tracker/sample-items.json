@@ -1,0 +1,8 @@
+[
+  {"key": "contract", "label": "contract", "title": "[Sample] Research agreement with modeling partner", "owner_note": "Waiting on legal comments.", "status": "In progress", "due": -3, "checkin": 0, "partner": "Partner A", "stage": "Internal review", "health": "At risk", "done": "Agreement signed by both sides", "blocked_by": []},
+  {"key": "model", "label": "deliverable", "title": "[Sample] Baseline model run", "status": "Not started", "due": 10, "objective": "O1: Understand the risk", "partner": "Partner A", "health": "Blocked", "done": "Results and assumptions shared with the science team", "blocked_by": ["contract"]},
+  {"key": "memo", "label": "deliverable", "title": "[Sample] Feasibility memo, first draft", "status": "In progress", "due": 8, "objective": "O2: Assess options", "health": "At risk", "done": "Draft ready for scientist review", "blocked_by": ["model"]},
+  {"key": "invoice", "label": "invoice", "title": "[Sample] Field equipment vendor invoice", "status": "In progress", "due": 4, "partner": "Vendor B", "stage": "Approved", "health": "On track", "done": "Payment confirmed", "blocked_by": []},
+  {"key": "action", "label": "action-item", "title": "[Sample] Send data format questions to partner", "status": "Not started", "due": 2, "partner": "Partner A", "health": "On track", "done": "Questions sent and answer date agreed", "blocked_by": []},
+  {"key": "plan", "label": "deliverable", "title": "[Sample] Quarterly plan and owners", "status": "Done", "due": -6, "objective": "O3: Run the program well", "health": "On track", "done": "Each objective has an owner and next deliverable", "blocked_by": []}
+]

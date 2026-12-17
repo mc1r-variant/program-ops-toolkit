@@ -1,0 +1,7 @@
+Title,Type,Status,Stage detail,Due,Check-in,Objective,Partner,Health,Done means,Waits on
+[Sample] Research agreement with modeling partner,contract,In progress,Internal review,2026-12-14,2026-12-17,,Partner A,At risk,Agreement signed by both sides,
+[Sample] Baseline model run,deliverable,Not started,,2026-12-27,,O1: Understand the risk,Partner A,Blocked,Results and assumptions shared with the science team,[Sample] Research agreement with modeling partner
+"[Sample] Feasibility memo, first draft",deliverable,In progress,,2026-12-25,,O2: Assess options,,At risk,Draft ready for scientist review,[Sample] Baseline model run
+[Sample] Field equipment vendor invoice,invoice,In progress,Approved,2026-12-21,,,Vendor B,On track,Payment confirmed,
+[Sample] Send data format questions to partner,action-item,Not started,,2026-12-19,,,Partner A,On track,Questions sent and answer date agreed,
+[Sample] Quarterly plan and owners,deliverable,Done,,2026-12-11,,O3: Run the program well,,On track,Each objective has an owner and next deliverable,
