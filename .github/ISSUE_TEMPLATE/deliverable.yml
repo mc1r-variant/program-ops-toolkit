@@ -1,0 +1,21 @@
+name: Deliverable
+description: A piece of work with a clear finish line
+labels: ["deliverable"]
+body:
+  - type: markdown
+    attributes:
+      value: "This may be public. Do not include amounts, account numbers, contract terms or private contact details. After saving, set the owner, Due date and other fields on the board."
+  - type: textarea
+    id: done
+    attributes:
+      label: "What does done look like?"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: "Scope and requirements"
+  - type: textarea
+    id: note
+    attributes:
+      label: "Latest note or blocker"

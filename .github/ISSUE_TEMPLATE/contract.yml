@@ -1,0 +1,21 @@
+name: Contract
+description: A partner agreement moving through review and signature
+labels: ["contract"]
+body:
+  - type: markdown
+    attributes:
+      value: "This may be public. Do not include amounts, account numbers, contract terms or private contact details. After saving, set the owner, Due date and other fields on the board."
+  - type: textarea
+    id: done
+    attributes:
+      label: "What is the agreement for?"
+    validations:
+      required: true
+  - type: textarea
+    id: approvers
+    attributes:
+      label: "Who reviews and approves it?"
+  - type: textarea
+    id: note
+    attributes:
+      label: "Latest note or blocker"

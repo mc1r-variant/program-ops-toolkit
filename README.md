@@ -21,7 +21,7 @@ From a stakeholder's request to a recorded decision. Each tool works on its own 
 
 | Tool | Problem it addresses | Try it |
 |---|---|---|
-| **Program Tracker** | Deliverables, contracts and invoices live in different places, so slippage is noticed late. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/program-tracker/) · [Docs](docs/program-tracker/) |
+| **Program Tracker template** | Deliverables, contracts and invoices live in different places, so slippage is noticed late. | [Template](templates/program-tracker/) |
 | **Stakeholder Communication Generator** | Communication plans get written from scratch under deadline pressure, so audiences get the wrong detail at the wrong cadence. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/stakeholder-communication-generator/) · [Docs](docs/stakeholder-communication-generator/) |
 | **Tech Term Translator** *(side project)* | Jargon fatigue. Meant to be funny. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/tech-term-translator/) · [Docs](docs/tech-term-translator/) |
 
