@@ -1,0 +1,11 @@
+{
+  "name": "program-ops-toolkit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Small, practical tools for program management, operations, and product work. No build step.",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test"
+  }
+}

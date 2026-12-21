@@ -2,9 +2,12 @@
 
 Every plan rests on things you are taking for granted. List them, find the ones that could hurt you most, and check those first.
 
-**[Open the tool →](https://mc1r-variant.github.io/program-ops-toolkit/assumption-board/)**
+**[Open the tool →](https://mc1r-variant.github.io/program-ops-toolkit/flow/#assumptions)**
 
-This is step 3 of a four-step flow: [Request Brief](../request-to-problem/) → [The Cut Line](../the-cut-line/) → **Assumption Board** → [Decision Log](../decision-log/).
+> These four tools now live together in **[Decision Flow](../flow/)**, one app that keeps a single list of requests across all four stages. This write-up explains the stage; the old standalone page redirects there, and anything you saved is brought across automatically.
+
+
+This is stage 3 of the flow: [Request Brief](../request-to-problem/) → [The Cut Line](../the-cut-line/) → **Assumption Board** → [Decision Log](../decision-log/).
 
 ## Challenge
 
@@ -54,7 +57,7 @@ These are loose inspirations, not a faithful implementation of any one method:
 - **Three levels, in plain words.** Numbers like "probability 0.7" would imply a precision nobody has.
 - **Honesty is the input.** The ranking is only as good as how candidly someone rates "how sure." The README and page say so.
 - **One form for adding and editing,** so the page stays simple. The three ratings are also editable right on each card, so re-rating as you learn is quick.
-- **Not included yet:** linking an assumption to a specific request or decision, sharing with a team, and a history of how ratings changed. I'd test whether the three-level scale feels too coarse to people who already do this work.
+- **Linking is included now:** each assumption can be about one request or idea, and the board can be filtered to a single one. **Not included yet:** linking an assumption to a specific decision, sharing with a team, and a history of how ratings changed. I'd test whether the three-level scale feels too coarse to people who already do this work.
 
 ## Feedback wanted
 
@@ -62,7 +65,7 @@ If you do product, project, or program work and you try it, I'd like to hear whe
 
 ## Privacy
 
-Everything runs in your browser. Your board is saved in your browser's local storage and is never sent anywhere.
+Everything runs in your browser. Your board is saved in your browser's local storage, together with the rest of Decision Flow, and is never sent anywhere.
 
 ## License
 

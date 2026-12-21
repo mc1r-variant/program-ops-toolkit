@@ -1,0 +1,29 @@
+/* Landing page only. */
+main { max-width: 860px; padding-top: 56px; }
+.byline { font-size: .95rem; color: var(--muted); margin: -10px 0 34px; }
+.section { font: 600 .8rem/1.3 var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 38px 0 14px; }
+
+.feature { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 12px; padding: 24px 24px 22px; }
+.eyebrow { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 4px; }
+.feature h2 { font: 600 1.7rem/1.2 var(--serif); margin: 0 0 10px; }
+.problem { color: var(--muted); }
+.stages { list-style: none; margin: 18px 0 20px; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; counter-reset: st; }
+@media (max-width: 600px) { .stages { grid-template-columns: 1fr; } }
+.stages li { counter-increment: st; }
+.stages a { display: grid; gap: 2px; height: 100%; padding: 12px 14px 12px 46px; position: relative; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg); color: var(--ink); text-decoration: none; }
+.stages a:hover { border-color: var(--accent); }
+.stages a::before { content: counter(st); position: absolute; left: 12px; top: 12px; width: 24px; height: 24px; border-radius: 50%;
+  border: 1px solid var(--muted); display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 600; }
+.stages span { color: var(--muted); font-size: .92rem; }
+.actions { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin: 0; }
+.link { color: var(--accent); font-size: .95rem; }
+
+.rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.rows li { display: flex; gap: 18px; align-items: center; justify-content: space-between; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.rows h3 { margin: 0 0 4px; font-size: 1.1rem; }
+.rows p { margin: 0; color: var(--muted); font-size: .95rem; }
+.rows .btn-link { flex: none; padding: 9px 16px; min-height: 42px; font-size: .95rem; }
+@media (max-width: 600px) { .rows li { flex-direction: column; align-items: flex-start; } }
+.tag { display: inline-block; vertical-align: middle; margin-left: 6px; background: var(--tag-bg); color: var(--tag-ink); border-radius: 999px; padding: 1px 10px; font: 500 .75rem/1.6 var(--sans); }
+.note { color: var(--muted); font-size: .95rem; max-width: 64ch; }

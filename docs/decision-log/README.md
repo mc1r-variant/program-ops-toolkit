@@ -2,9 +2,12 @@
 
 Write down what you decided and why, so the reasoning is still there when someone asks. Come back for a second look when it is time.
 
-**[Open the tool →](https://mc1r-variant.github.io/program-ops-toolkit/decision-log/)**
+**[Open the tool →](https://mc1r-variant.github.io/program-ops-toolkit/flow/#decisions)**
 
-This is step 4 of a four-step flow: [Request Brief](../request-to-problem/) → [The Cut Line](../the-cut-line/) → [Assumption Board](../assumption-board/) → **Decision Log**.
+> These four tools now live together in **[Decision Flow](../flow/)**, one app that keeps a single list of requests across all four stages. This write-up explains the stage; the old standalone page redirects there, and anything you saved is brought across automatically.
+
+
+This is stage 4 of the flow: [Request Brief](../request-to-problem/) → [The Cut Line](../the-cut-line/) → [Assumption Board](../assumption-board/) → **Decision Log**.
 
 ## Challenge
 
@@ -45,7 +48,7 @@ These are loose inspirations, not a faithful implementation of any one method:
 - **Few required fields.** Only the decision itself is required. If you skip the reason, the card says "No reason written down yet" instead of blocking you.
 - **The review date is the feature.** Without it this is just a notes page.
 - **Search stays simple.** It checks the decision, reasons, alternatives, what would change your mind, and owner.
-- **Not included yet:** linking a decision to the assumptions or requests behind it, attachments, sharing with a team, and a history of edits. I'd test whether the 3-month default for "still holds" is sensible for different kinds of decisions.
+- **Linking is included now:** a decision can be about one request or idea, and the reason starts from what you checked on the Assumption Board. **Not included yet:** attachments, sharing with a team, and a history of edits. I'd test whether the 3-month default for "still holds" is sensible for different kinds of decisions.
 
 ## Feedback wanted
 
@@ -53,7 +56,7 @@ If you manage projects, programs, or products and you try it, I'd like to hear w
 
 ## Privacy
 
-Everything runs in your browser. Your log is saved in your browser's local storage and is never sent anywhere.
+Everything runs in your browser. Your log is saved in your browser's local storage, together with the rest of Decision Flow, and is never sent anywhere.
 
 ## License
 

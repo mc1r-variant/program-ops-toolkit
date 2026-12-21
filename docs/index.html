@@ -4,44 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Program Ops Toolkit</title>
-<meta name="description" content="Small, working tools for program and operations work: turning requests into problems, deciding what fits, communicating with stakeholders, and cutting through jargon.">
-<style>
-:root{
-  --bg:#f4f2ec;--surface:#fbfaf6;--ink:#1f2420;--muted:#586058;--line:#d6d2c4;
-  --accent:#2f5d50;--accent-ink:#fff;--tag-bg:#dfe8e2;--tag-ink:#23463b;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#141815;--surface:#1b201c;--ink:#e9ece7;--muted:#a1aaa1;--line:#2d352f;
-    --accent:#7fc3ac;--accent-ink:#0d2119;--tag-bg:#26332c;--tag-ink:#bfe3d4}
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:880px;margin:0 auto;padding:56px 20px 72px}
-h1{font:600 clamp(2rem,5vw,2.8rem)/1.1 Georgia,"Times New Roman",serif;margin:0 0 10px;letter-spacing:-.01em}
-.lede{font-size:1.1rem;color:var(--muted);max-width:60ch;margin:0 0 8px}
-.byline{font-size:.95rem;color:var(--muted);margin:0 0 40px}
-.byline a{color:var(--accent)}
-h2{font:600 .8rem/1.3 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:40px 0 14px}
-.cards{display:grid;gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 22px 20px}
-.card h3{font:600 1.25rem/1.25 Georgia,"Times New Roman",serif;margin:0 0 6px}
-.card p{margin:0 0 10px}
-.problem{color:var(--muted)}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
-.tag{background:var(--tag-bg);color:var(--tag-ink);border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:500}
-.actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-.btn{background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;
-  padding:9px 16px;border-radius:8px;font-size:.95rem}
-.btn:hover{filter:brightness(1.08)}
-.link{color:var(--accent);font-size:.95rem}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.side{opacity:.95}
-.step-label{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 4px !important}
-.note{color:var(--muted);font-size:.95rem;max-width:62ch}
-footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-footer a{color:var(--accent)}
-</style>
+<meta name="description" content="Small, working tools for program and operations work: turning requests into problems, deciding what fits, checking assumptions, recording decisions, and communicating with stakeholders.">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
 <main>
@@ -49,125 +14,46 @@ footer a{color:var(--accent)}
   <p class="lede">Small, working tools for the unglamorous parts of program and operations work: getting the right message to the right people, deciding what fits, and making change stick.</p>
   <p class="byline">Built by a program and operations leader. Everything here runs in your browser, with no sign-up and nothing stored on a server.</p>
 
-  <h2>A flow for product decisions</h2>
-  <p class="note">From a stakeholder's request to a recorded decision. Each tool works on its own, and they are designed to be used in this order.</p>
-  <div class="cards">
+  <section class="feature" aria-labelledby="flowTitle">
+    <p class="eyebrow">Start here</p>
+    <h2 id="flowTitle">Decision Flow</h2>
+    <p class="problem">People ask for solutions, teams have more ideas than time, plans rest on things nobody checked, and the reasoning behind a decision is gone by the time someone asks.</p>
+    <p>Take a request from first ask to recorded decision in one place. Each stage builds on the last, so you never type the same thing twice.</p>
+    <ol class="stages">
+      <li><a href="flow/#brief"><strong>Request Brief</strong><span>Turn a request into a problem, a next step, and a draft reply.</span></a></li>
+      <li><a href="flow/#cut"><strong>The Cut Line</strong><span>See what fits in the time you have, and what waits.</span></a></li>
+      <li><a href="flow/#assumptions"><strong>Assumption Board</strong><span>Find the riskiest assumption and check it cheaply first.</span></a></li>
+      <li><a href="flow/#decisions"><strong>Decision Log</strong><span>Record what you decided and why, and when to look again.</span></a></li>
+    </ol>
+    <p class="actions"><a class="btn-link" href="flow/">Open Decision Flow</a> <a class="link" href="https://github.com/mc1r-variant/program-ops-toolkit/blob/main/docs/flow/README.md">How it works</a></p>
+  </section>
 
-    <article class="card">
-      <p class="step-label">Step 1 of 4</p>
-      <h3>Request Brief</h3>
-      <p class="problem"><strong>The problem:</strong> people ask for solutions ("add a dashboard") when what you need to understand is the problem behind them, and it is hard to say no, or ask questions, without sounding dismissive.</p>
-      <p>Write down what was asked, answer a few plain questions about who has the problem and how you know, and get a brief, a suggested next step, and a draft reply you can send.</p>
-      <div class="tags">
-        <span class="tag">Intake</span>
-        <span class="tag">Problem framing</span>
-        <span class="tag">Stakeholder communication</span>
+  <h2 class="section">More tools</h2>
+  <ul class="rows">
+    <li>
+      <div>
+        <h3>Stakeholder Communication Generator</h3>
+        <p>Answer a few questions about a project and its audiences. Get a stakeholder matrix, message templates, escalation paths, and success metrics you can export as markdown.</p>
       </div>
-      <div class="actions">
-        <a class="btn" href="request-to-problem/">Open the tool</a>
-        <a class="link" href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/docs/request-to-problem">Read how it works</a>
+      <a class="btn-link" href="stakeholder-communication-generator/">Open</a>
+    </li>
+    <li>
+      <div>
+        <h3>Program Tracker template</h3>
+        <p>A lightweight GitHub Projects setup for tracking deliverables, contracts, invoices and dependencies day to day, with guides for adapting it to Trello or Jira.</p>
       </div>
-    </article>
+      <a class="btn-link" href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/templates/program-tracker">Get the template</a>
+    </li>
+    <li class="side">
+      <div>
+        <h3>Tech Term Translator <span class="tag">side project</span></h3>
+        <p>Type a buzzword and get an honest, slightly sarcastic translation, with commentary from a certain paperclip.</p>
+      </div>
+      <a class="btn-link" href="tech-term-translator/">Open</a>
+    </li>
+  </ul>
 
-    <article class="card">
-      <p class="step-label">Step 2 of 4</p>
-      <h3>The Cut Line</h3>
-      <p class="problem"><strong>The problem:</strong> teams almost always have more ideas than time, and a ranked list with no limit hides what you're really choosing not to do.</p>
-      <p>List your ideas, say how much time you have, and see a line drawn where time runs out. Everything above fits. Everything below waits. Written so anyone can use it, no product-management vocabulary needed.</p>
-      <div class="tags">
-        <span class="tag">Prioritization</span>
-        <span class="tag">Capacity planning</span>
-        <span class="tag">Scope trade-offs</span>
-      </div>
-      <div class="actions">
-        <a class="btn" href="the-cut-line/">Open the tool</a>
-        <a class="link" href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/docs/the-cut-line">Read how it works</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <p class="step-label">Step 3 of 4</p>
-      <h3>Assumption Board</h3>
-      <p class="problem"><strong>The problem:</strong> plans quietly depend on things nobody has checked, and the risky ones get discovered too late.</p>
-      <p>List what you are taking for granted, say how bad it would be to be wrong and how sure you are, and get a risk map that shows what to check first, with the cheapest test, an owner, and a date for each.</p>
-      <div class="tags">
-        <span class="tag">Risk</span>
-        <span class="tag">Discovery</span>
-        <span class="tag">Evidence</span>
-      </div>
-      <div class="actions">
-        <a class="btn" href="assumption-board/">Open the tool</a>
-        <a class="link" href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/docs/assumption-board">Read how it works</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <p class="step-label">Step 4 of 4</p>
-      <h3>Decision Log</h3>
-      <p class="problem"><strong>The problem:</strong> the reasoning behind a decision gets forgotten, so it is re-argued, or followed long after it stopped making sense.</p>
-      <p>Record what you decided and why, what else you considered, who owns it, how hard it is to undo, and when to look again. Decisions that are due for a second look rise to the top.</p>
-      <div class="tags">
-        <span class="tag">Decision records</span>
-        <span class="tag">Accountability</span>
-        <span class="tag">Review dates</span>
-      </div>
-      <div class="actions">
-        <a class="btn" href="decision-log/">Open the tool</a>
-        <a class="link" href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/docs/decision-log">Read how it works</a>
-      </div>
-    </article>
-
-  </div>
-
-  <h2>More tools</h2>
-  <div class="cards">
-
-    <article class="card">
-      <h3>Program Tracker template</h3>
-      <p class="problem"><strong>The problem:</strong> deliverables, contracts and invoices live in different places, so slippage is noticed late.</p>
-      <p>A lightweight GitHub Projects setup for tracking deliverables, schedules and dependencies day to day, with guides for adapting it to Trello or Jira.</p>
-      <div class="tags">
-        <span class="tag">Program tracking</span>
-        <span class="tag">Dependencies</span>
-        <span class="tag">GitHub Projects</span>
-      </div>
-      <div class="actions">
-        <a class="btn" href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/templates/program-tracker">Get the template</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <h3>Stakeholder Communication Generator</h3>
-      <p class="problem"><strong>The problem:</strong> every project needs a communication plan, and most get written from scratch under deadline pressure, so audiences get the wrong level of detail at the wrong cadence.</p>
-      <p>Answer a few questions about the project and its audiences. It returns a stakeholder matrix, message templates, escalation paths, and success metrics you can export as markdown.</p>
-      <div class="tags">
-        <span class="tag">Stakeholder analysis</span>
-        <span class="tag">Communication planning</span>
-        <span class="tag">Change management</span>
-      </div>
-      <div class="actions">
-        <a class="btn" href="stakeholder-communication-generator/">Open the tool</a>
-        <a class="link" href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/docs/stakeholder-communication-generator">Read how it works</a>
-      </div>
-    </article>
-
-    <article class="card side">
-      <h3>Tech Term Translator</h3>
-      <p class="problem"><strong>The problem:</strong> jargon fatigue is real. This one is a side project, and it is meant to be funny.</p>
-      <p>Type a buzzword and get an honest, slightly sarcastic translation, with commentary from a certain paperclip.</p>
-      <div class="tags">
-        <span class="tag">Side project</span>
-        <span class="tag">Plain language</span>
-      </div>
-      <div class="actions">
-        <a class="btn" href="tech-term-translator/">Open the tool</a>
-        <a class="link" href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/docs/tech-term-translator">Read how it works</a>
-      </div>
-    </article>
-
-  </div>
-
-  <h2>How these are made</h2>
+  <h2 class="section">How these are made</h2>
   <p class="note">I design each tool around a real program-management problem, build it with AI coding assistants, and review and test the result myself. I'm not a software engineer. The point is to show how program and operations people can turn a process pain point into something usable, and to be open about how.</p>
 
   <footer>

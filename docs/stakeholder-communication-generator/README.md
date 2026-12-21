@@ -1,152 +1,48 @@
-# 📢 Stakeholder Communication Generator - Web Demo
+# Stakeholder Communication Generator
 
-A web-based tool that generates comprehensive stakeholder communication plans for project managers. Simply input your project details and get customized communication strategies, message templates, and success metrics instantly in your browser.
+Answer a few questions about a project and its audiences, and get a communication plan to adapt rather than a blank page to fill.
 
-## 🌐 Live Demo
+**[Open the tool →](https://mc1r-variant.github.io/program-ops-toolkit/stakeholder-communication-generator/)**
 
-**[Try it now →](https://mc1r-variant.github.io/program-ops-toolkit/stakeholder-communication-generator/)**
+## Challenge
 
-## ✨ Features
+Every project needs a communication plan, and most get written from scratch under deadline pressure. Audiences end up with the wrong level of detail at the wrong cadence: executives get the weekly detail, end users get a surprise.
 
-- **🎯 Interactive Multi-Step Interface** - Guided workflow with validation
-- **👥 Smart Stakeholder Matrix** - Automatically determines communication needs based on project characteristics
-- **📝 Ready-to-Use Templates** - Executive briefs, team updates, and user announcements
-- **🚨 Escalation Protocols** - Clear paths for issue resolution
-- **📊 Success Metrics** - KPIs for tracking communication effectiveness
-- **💾 Export Functionality** - Download plans as markdown files
-- **📱 Fully Responsive** - Works perfectly on desktop, tablet, and mobile
-- **⚡ No Installation Required** - Runs entirely in your browser
+## What you get
 
-## 🚀 How to Use
+1. **A stakeholder matrix.** For each group you choose: how closely to engage them, how much detail they need, how often to update them, and what they usually care about.
+2. **Message templates.** An executive brief, a team update, and an end-user announcement, matched to the groups you chose rather than all three every time. Placeholders are in square brackets.
+3. **Escalation paths.** Three levels, with typical issues, timeframes and roles.
+4. **Success metrics.** Communication and project measures with starting targets.
+5. **A note on what to focus on in your current phase.**
 
-### 1. Project Setup
-- Enter your project name
-- Select project type (Product Launch, Migration, etc.)
-- Choose current phase and timeline
-- Set impact level
+Copy the plan as markdown, download it as a `.md` file, or open a pre-filled GitHub issue on a repository you choose. You review and submit the issue yourself; nothing is posted from the page.
 
-### 2. Stakeholder Selection
-- Check all relevant stakeholder groups
-- Set preferred communication frequency
-- Generate your customized plan
+## How the plan is worked out
 
-### 3. Get Your Results
-- Review your stakeholder matrix
-- Copy message templates
-- Download as markdown for sharing
-- Start over to create multiple plans
+You pick a **baseline cadence**. Each group is adjusted from it:
 
-## 📊 What You Get
+- The **project team** hears one step more often (daily, if the baseline is weekly), because they need the detail to do the work.
+- **Executives** hear one step less often, unless the project's impact is **high**, in which case they stay at the baseline.
+- Groups that are not always closely involved move to **high engagement** when the impact is high.
+- Cadence never shifts into or out of "as needed".
 
-### Stakeholder Matrix
-Customized engagement levels, detail requirements, and communication frequency for each stakeholder group based on your project characteristics.
+The cadence steps are daily, weekly, every two weeks, and monthly. Escalation paths and metric targets are common starting points, not recommendations for your organization.
 
-### Message Templates
-Three ready-to-use templates:
-- **Executive Brief** - High-level status with key metrics
-- **Team Update** - Detailed progress and action items  
-- **User Announcement** - Change impact and support information
+## Design choices, and what I'd test next
 
-### Escalation Paths
-Three-tier escalation structure with:
-- Issue types for each level
-- Response timeframes
-- Key contacts and roles
+- **One page instead of a two-step wizard.** The two steps were five short questions and a checklist.
+- **Rules you can read.** The adjustments above are simple on purpose, so you can disagree with them and change the output.
+- **Not included yet:** custom stakeholder groups, saving several plans, and phase-specific templates. Project type and duration are recorded in the plan but do not change it yet. I would test whether they should.
 
-### Success Metrics
-Comprehensive KPIs for both communication effectiveness and project success.
+## Privacy
 
-## 🎯 Project Types Supported
+Everything runs in your browser. Your last answers are kept in local storage so a refresh does not lose them. Nothing is sent anywhere.
 
-- Product Launch
-- System Migration
-- Process Change
-- Organizational Restructure
-- Technology Implementation
-- Policy Update
-- Custom projects
+## Development
 
-## 👥 Stakeholder Groups
+The plan logic is in [`plan.js`](plan.js) and is covered by tests (`node --test` from the repository root). The page is [`generator.js`](generator.js).
 
-- Executive Leadership/C-Suite
-- Department Heads/Directors
-- Project Team Members
-- End Users/Employees
-- IT/Technical Teams
-- Legal/Compliance
-- HR/People Operations
-- External Vendors/Partners
-- Customer Support
-- Marketing/Communications
+## License
 
-## 🛠️ Technical Implementation
-
-- **Frontend**: Vanilla JavaScript, HTML5, CSS3
-- **Styling**: Modern CSS Grid and Flexbox
-- **Features**: Local state management, file downloads
-- **Hosting**: GitHub Pages
-- **Dependencies**: None - pure web technologies
-
-## 📁 File Structure
-
-```
-stakeholder-communication-generator/
-├── index.html          # Main application interface
-├── script.js           # Application logic and data processing
-├── style.css           # Responsive styling and animations
-└── README.md           # This file
-```
-
-## 🎨 Design Principles
-
-- **Clean & Professional** - Suitable for corporate environments
-- **Intuitive Navigation** - Clear step-by-step workflow
-- **Responsive Design** - Works on all devices
-- **Accessible** - Proper contrast and semantic markup
-- **Fast & Lightweight** - No external dependencies
-
-## This project demonstrates:
-
-### Program Management Skills
-- **Stakeholder Analysis** - Understanding different stakeholder needs and communication preferences
-- **Communication Planning** - Structured approach to project communications
-- **Change Management** - Tailored messaging for different project phases
-- **Risk Management** - Escalation paths and success metrics
-
-### Technical Skills
-- **Frontend Development** - Modern web technologies
-- **User Experience Design** - Intuitive multi-step interfaces
-- **Data Processing** - Dynamic content generation
-- **Problem Solving** - Practical tools for real PM challenges
-
-### Business Acumen
-- **Process Improvement** - Streamlining communication planning
-- **Tool Development** - Building practical solutions for workplace challenges
-- **Documentation** - Professional presentation and export capabilities
-
-## 🤝 Feedback & Usage
-
-This is a portfolio project showcasing program management and technical skills. Feel free to:
-
-- Use the tool for your actual projects
-- Provide feedback on functionality or design
-- Share with other project managers
-- Suggest additional features or stakeholder types
-
-## 📄 License
-
-MIT License - Feel free to use this tool for your projects and teams.
-
-## 🚀 Future Enhancements
-
-Potential improvements being considered:
-- Save/load project profiles
-- Team collaboration features
-- Integration with project management tools
-- Additional message templates
-- Custom stakeholder types
-- Email integration
-- Calendar scheduling
-- CLI Tool
-
----
+MIT

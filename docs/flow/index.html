@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Flow | Program Ops Toolkit</title>
+<meta name="description" content="Take a request from first ask to recorded decision in one place: brief it, size it against your capacity, check the risky assumptions, and log the decision.">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="flow.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../">&larr; Program Ops Toolkit</a></p>
+  <h1>Decision Flow</h1>
+  <p class="lede">From a stakeholder&rsquo;s request to a recorded decision, in one place. Each stage builds on the last, and your work stays in this browser.</p>
+
+  <nav class="stepper" aria-label="The four stages">
+    <ol>
+      <li><a href="#brief" data-stage="brief"><span class="n" aria-hidden="true">1</span><span class="t">Request Brief</span><span class="count" id="count-brief"></span></a></li>
+      <li><a href="#cut" data-stage="cut"><span class="n" aria-hidden="true">2</span><span class="t">The Cut Line</span><span class="count" id="count-cut"></span></a></li>
+      <li><a href="#assumptions" data-stage="assumptions"><span class="n" aria-hidden="true">3</span><span class="t">Assumption Board</span><span class="count" id="count-assumptions"></span></a></li>
+      <li><a href="#decisions" data-stage="decisions"><span class="n" aria-hidden="true">4</span><span class="t">Decision Log</span><span class="count" id="count-decisions"></span></a></li>
+    </ol>
+  </nav>
+
+  <div id="exampleBanner" class="banner" role="status" hidden>
+    <p><strong>You are looking at example data.</strong> One idea, the call-prep view for account managers, runs through all four stages so you can see how they connect. Clear it when you are ready to start your own.</p>
+    <div class="row">
+      <button type="button" id="clearExample" class="btn-quiet">Clear the example and start my own</button>
+      <button type="button" id="keepExample" class="btn-quiet">Keep exploring</button>
+    </div>
+  </div>
+
+  <!-- ============ 1. REQUEST BRIEF ============ -->
+  <section id="stage-brief" class="stage" aria-labelledby="h-brief" hidden>
+    <h2 id="h-brief" tabindex="-1">Request Brief</h2>
+    <p class="stage-lede">Turn a request into a clear problem brief and a practical next step.</p>
+    <details class="more">
+      <summary>How it works</summary>
+      <ol>
+        <li><strong>Capture the request</strong> in the words it was asked.</li>
+        <li><strong>Frame the problem</strong> and record evidence, impact, success, and timing.</li>
+        <li><strong>Choose a next step</strong>, copy the brief, and send the draft reply.</li>
+      </ol>
+      <p>People ask for solutions (&ldquo;add a dashboard&rdquo;) when what you need to understand is the problem behind them. It looks for a usable problem statement, real evidence, reach, impact, and timing. Missing information leads to learning first rather than a delivery commitment.</p>
+      <ul>
+        <li>If who has the problem or what they are trying to do is unknown, it recommends learning before deciding.</li>
+        <li>If one or two people are affected and the pain is mild, it suggests deferring.</li>
+        <li>If the problem is clear and evidence, reach, and impact are established, it suggests exploring further.</li>
+        <li>Otherwise it names the specific unknowns and drafts questions.</li>
+      </ul>
+      <p>It is a suggestion, not a verdict. Executive direction, major customers, safety, compliance, and known deadlines can justify an override. Exploring does not commit the team to delivery.</p>
+    </details>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Your requests</h3>
+        <button type="button" id="newRequest" class="btn-quiet">+ New request</button>
+      </div>
+      <ul id="briefList" class="picker"></ul>
+      <p id="briefEmpty" class="empty" hidden>No requests yet. Add one to get started.</p>
+    </div>
+
+    <div id="briefWork" hidden>
+      <section class="panel" aria-labelledby="reqTitle">
+        <h3 id="reqTitle">1. What was asked for?</h3>
+        <div class="form-grid">
+          <div class="span2"><label for="b-request">The request, in their words</label><input id="b-request" type="text" maxlength="160" autocomplete="off" placeholder="e.g. Can you add a dashboard to the app?"></div>
+          <div class="span2"><label for="b-asker">Who asked? <span class="opt">(optional)</span></label><input id="b-asker" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Ada"></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="probTitle">
+        <h3 id="probTitle">2. Frame the problem</h3>
+        <p class="hint top">Answer what you know. Leaving something blank is fine; the brief will name what remains unknown.</p>
+        <div class="form-grid">
+          <div class="span2"><label for="b-who">Who has the problem?</label><input id="b-who" type="text" maxlength="120" autocomplete="off" placeholder="e.g. Account managers who prepare for customer calls"></div>
+          <div class="span2"><label for="b-goal">What are they trying to get done?</label><textarea id="b-goal" rows="2" maxlength="300" placeholder="e.g. Prepare for a customer call without opening five different tools"></textarea></div>
+          <div class="span2"><label for="b-today">What do they do today instead? <span class="opt">(&ldquo;nothing&rdquo; is a fine answer)</span></label><textarea id="b-today" rows="2" maxlength="300" placeholder="e.g. They copy numbers from several tools into a spreadsheet by hand"></textarea></div>
+          <div class="span2"><label for="b-success">How would we know the problem is solved?</label><textarea id="b-success" rows="2" maxlength="300" placeholder="e.g. Account managers start calls with the key information already assembled"></textarea></div>
+          <div class="span2"><label for="b-evidence">How do you know this is real?</label><select id="b-evidence"></select></div>
+          <div><label for="b-reach">How many people run into it?</label><select id="b-reach"></select></div>
+          <div><label for="b-pain">How bad is it when they do?</label><select id="b-pain"></select></div>
+          <div class="span2"><label for="b-timing">Is there a date or event driving timing?</label><select id="b-timing"></select></div>
+          <div class="span2"><label for="b-reviewBy">When should this be reviewed again? <span class="opt">(optional)</span></label><input id="b-reviewBy" type="date"></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="resTitle">
+        <h3 id="resTitle">3. Decide what happens next</h3>
+        <p id="resultPrompt" class="empty">Start by writing down what was asked for. Your brief will appear here.</p>
+        <div id="resultBody" hidden>
+          <div class="card"><h4>What we know</h4><ul id="checks" class="checks"></ul></div>
+          <div class="card suggest" role="status" aria-live="polite"><h4 id="suggestTitle"></h4><p id="suggestReason" class="reason"></p></div>
+          <fieldset class="decide">
+            <legend>Choose a next step</legend>
+            <label class="choice" for="dec-explore"><input type="radio" name="decision" id="dec-explore" value="explore"><span>Explore further</span><span class="tag" id="tag-explore"></span></label>
+            <label class="choice" for="dec-learn"><input type="radio" name="decision" id="dec-learn" value="learn"><span>Learn before deciding</span><span class="tag" id="tag-learn"></span></label>
+            <label class="choice" for="dec-defer"><input type="radio" name="decision" id="dec-defer" value="defer"><span>Defer</span><span class="tag" id="tag-defer"></span></label>
+            <button type="button" id="useSuggestion" class="btn-quiet small" hidden>Use the suggestion</button>
+          </fieldset>
+          <div class="card"><h4>Request Brief</h4><dl id="summary" class="summary-dl"></dl><div class="row-actions"><button type="button" id="copyBrief" class="btn">Copy brief</button></div></div>
+          <div class="card"><h4>A draft stakeholder reply</h4><p class="hint top">Edit it into your own voice before you send it.</p><div id="reply" class="reply"></div><div class="row-actions"><button type="button" id="copyReply" class="btn-quiet">Copy reply</button></div></div>
+          <div class="card next"><h4>What comes next</h4><p id="nextText"></p><p id="nextLink"><a class="btn-link" id="toCut" href="#cut">Open The Cut Line &rarr;</a></p></div>
+        </div>
+        <div class="toolbar">
+          <button type="button" id="copyJourney" class="btn-quiet">Copy the whole journey</button>
+          <button type="button" id="deleteRequest" class="btn-quiet danger">Delete this request</button>
+          <span id="briefStatus" class="msg" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ 2. THE CUT LINE ============ -->
+  <section id="stage-cut" class="stage" aria-labelledby="h-cut" hidden>
+    <h2 id="h-cut" tabindex="-1">The Cut Line</h2>
+    <p class="stage-lede">You can&rsquo;t do everything. List what you&rsquo;d like to do, say how much time you have, and see what makes the cut.</p>
+    <details class="more">
+      <summary>How it works, and how the order is decided</summary>
+      <ol>
+        <li><strong>Add your ideas.</strong> For each one, say how much it would help and how many days of work it would take.</li>
+        <li><strong>Say how much time you have.</strong> Count the days of work your team can do.</li>
+        <li><strong>Look at the line.</strong> Everything above it fits. Everything below waits for next time.</li>
+      </ol>
+      <p>Each idea gets a score: how much it helps, divided by the days of work it takes. Big help for little work goes to the top. Then the tool adds up the days, from the top down, until your time runs out. That&rsquo;s where the line goes. If you disagree with the order, use the arrows to move things; the line moves with them.</p>
+      <p>This is a conversation starter, not an answer. A number can&rsquo;t tell you that the boss needs something, or that one piece must come before another. Use the line to talk about trade-offs out loud.</p>
+    </details>
+
+    <section class="panel" aria-labelledby="capTitle">
+      <h3 id="capTitle">1. How much time do you have?</h3>
+      <label for="capacity">Days of work your team has</label>
+      <input id="capacity" type="number" inputmode="decimal" min="0" step="0.5" value="20">
+      <p class="hint">Example: 3 people working 10 days is 30 days of work.</p>
+    </section>
+
+    <section class="panel" id="intakePanel" aria-labelledby="intakeTitle" hidden>
+      <h3 id="intakeTitle">From your requests</h3>
+      <p class="hint top">These came from the Request Brief and are not on the list yet. Say how much each would help and how many days it would take, then add it.</p>
+      <ul id="intakeList" class="intake"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="addTitle">
+      <h3 id="addTitle">2. Add something you&rsquo;d like to do</h3>
+      <form id="cutAddForm" novalidate>
+        <div class="form-grid">
+          <div class="span2"><label for="c-name">What is it?</label><input id="c-name" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Fix the sign-up form"></div>
+          <div><label for="c-value">How much will it help?</label><select id="c-value"></select></div>
+          <div><label for="c-days">Days of work</label><input id="c-days" type="number" inputmode="decimal" min="0.5" step="0.5" placeholder="e.g. 3"></div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn">Add to the list</button>
+          <span id="cutFormMsg" class="msg" role="alert"></span>
+        </div>
+      </form>
+    </section>
+
+    <section aria-labelledby="listTitle">
+      <h3 id="listTitle">3. See what makes the cut</h3>
+      <p id="cutSummary" class="summary" role="status" aria-live="polite"></p>
+      <div class="toolbar">
+        <span id="orderStatus" class="order-status"></span>
+        <button type="button" id="resort" class="btn-quiet" hidden>Sort by best value for the effort</button>
+      </div>
+      <ol id="cutList" class="list"></ol>
+      <div class="toolbar">
+        <button type="button" id="copyCut" class="btn-quiet">Copy as text</button>
+        <span id="cutStatus" class="msg" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="panel next" aria-labelledby="cutNextTitle">
+      <h3 id="cutNextTitle">What comes next</h3>
+      <p>Before you build what made the cut, write down what you are assuming and check the shaky ones first.</p>
+      <p id="cutNextCarry" class="hint"></p>
+      <p><a class="btn-link" href="#assumptions">Go to the Assumption Board &rarr;</a></p>
+    </section>
+  </section>
+
+  <!-- ============ 3. ASSUMPTION BOARD ============ -->
+  <section id="stage-assumptions" class="stage" aria-labelledby="h-assumptions" hidden>
+    <h2 id="h-assumptions" tabindex="-1">Assumption Board</h2>
+    <p class="stage-lede">Every plan rests on things you are taking for granted. List them, find the ones that could hurt you most, and check those first.</p>
+    <details class="more">
+      <summary>How it works, and how the order is decided</summary>
+      <ol>
+        <li><strong>Write down what you are assuming.</strong> For each one, say how bad it would be if you are wrong, and how sure you are.</li>
+        <li><strong>See what is riskiest.</strong> The board puts the shaky, high-stakes ones at the top.</li>
+        <li><strong>Check the top ones cheaply.</strong> Note the quickest way to find out, who will do it, and by when.</li>
+      </ol>
+      <p>Each assumption gets a risk score: how bad it is if you are wrong, multiplied by how unsure you are. A guess that could sink the whole idea scores highest. A small thing you have solid evidence for scores lowest.</p>
+      <ul>
+        <li><strong>Test first:</strong> the shaky, high-stakes ones.</li>
+        <li><strong>Test soon:</strong> worth checking, not urgent.</li>
+        <li><strong>Low worry:</strong> small stakes, or you already have good evidence.</li>
+      </ul>
+      <p>Once you mark something as checked, it moves out of the ranking and the next riskiest one moves up. When you learn something new, change the &ldquo;how sure&rdquo; answer and watch it move. The scores are your own judgment written down, so they are only as good as your honesty about how sure you are.</p>
+    </details>
+
+    <section class="panel" aria-labelledby="aFormTitle">
+      <h3 id="aFormTitle"><span id="a-formHeading">1. What are you taking for granted?</span></h3>
+      <form id="assumptionForm" novalidate>
+        <div class="form-grid">
+          <div class="span2"><label for="a-name">The assumption</label><input id="a-name" type="text" maxlength="140" autocomplete="off" placeholder="e.g. Account managers will actually use a dashboard"></div>
+          <div class="span2"><label for="a-item">What is it about? <span class="opt">(optional)</span></label><select id="a-item"></select></div>
+          <div><label for="a-impact">If you are wrong, how bad is it?</label><select id="a-impact"></select></div>
+          <div><label for="a-sure">How sure are you?</label><select id="a-sure"></select></div>
+          <div class="span2"><label for="a-test">Cheapest way to find out <span class="opt">(optional)</span></label><input id="a-test" type="text" maxlength="160" autocomplete="off" placeholder="e.g. Show a mock-up to five account managers"></div>
+          <div><label for="a-owner">Who will check? <span class="opt">(optional)</span></label><input id="a-owner" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Priya"></div>
+          <div><label for="a-due">Check by <span class="opt">(optional)</span></label><input id="a-due" type="date"></div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn" id="a-submit">Add to the board</button>
+          <button type="button" class="btn-quiet" id="a-cancel" hidden>Cancel</button>
+          <span id="a-msg" class="msg" role="alert"></span>
+        </div>
+      </form>
+    </section>
+
+    <section aria-labelledby="aListTitle">
+      <div class="panel-head">
+        <h3 id="aListTitle">2. Where to look first</h3>
+        <div class="filter"><label for="a-filter" class="sr">Show assumptions about</label><select id="a-filter"></select></div>
+      </div>
+      <p id="aSummary" class="summary" role="status" aria-live="polite"></p>
+      <div id="mapWrap" class="map-wrap">
+        <table id="map" class="map"></table>
+        <p class="hint">Rows: how bad it is if you are wrong. Columns: how sure you are. Numbers match the list below. Top left is the danger zone.</p>
+      </div>
+      <ol id="aList" class="list"></ol>
+      <div id="aCheckedWrap" hidden>
+        <h3 class="group-title">Already checked</h3>
+        <ol id="aCheckedList" class="list"></ol>
+        <p id="aWrongNote" class="note-box" hidden>Something turned out to be wrong? Write down what you will change in the <a href="#decisions">Decision Log</a>.</p>
+      </div>
+      <div class="toolbar">
+        <button type="button" id="copyAssumptions" class="btn-quiet">Copy as text</button>
+        <span id="aStatus" class="msg" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="panel next" aria-labelledby="aNextTitle">
+      <h3 id="aNextTitle">What comes next</h3>
+      <p>Once you have checked the shaky ones, write down what you decided and why.</p>
+      <p id="aNextCarry" class="hint"></p>
+      <p><button type="button" class="btn" id="toDecisions">Go to the Decision Log &rarr;</button></p>
+    </section>
+  </section>
+
+  <!-- ============ 4. DECISION LOG ============ -->
+  <section id="stage-decisions" class="stage" aria-labelledby="h-decisions" hidden>
+    <h2 id="h-decisions" tabindex="-1">Decision Log</h2>
+    <p class="stage-lede">Write down what you decided and why, so the reasoning is still there when someone asks. Come back for a second look when it is time.</p>
+    <details class="more">
+      <summary>How it works, and why keep a log</summary>
+      <ol>
+        <li><strong>Record the decision</strong>, who owns it, and why you made it.</li>
+        <li><strong>Say how hard it would be to undo,</strong> and pick a date to look at it again.</li>
+        <li><strong>Come back later.</strong> Decisions that are due for a second look rise to the top.</li>
+      </ol>
+      <p>People forget why a decision was made, and then they either re-argue it or follow it long after it stopped making sense. A short record of the reasons, the alternatives, and what would change your mind makes both of those less likely.</p>
+      <p><strong>How hard is it to undo?</strong> Easy-to-undo decisions can be made quickly and checked later. Hard-to-undo ones deserve more care before you commit.</p>
+      <p><strong>Due for a second look</strong> means the date you picked has arrived. It stays at the top until you confirm the decision still holds (the button sets a new date three months out, or you can pick your own with Edit), or you mark it replaced or dropped.</p>
+    </details>
+
+    <section class="panel" aria-labelledby="dFormTitle">
+      <h3 id="dFormTitle"><span id="d-formHeading">1. What did you decide?</span></h3>
+      <form id="decisionForm" novalidate>
+        <div class="form-grid">
+          <div class="span2"><label for="d-decision">The decision</label><input id="d-decision" type="text" maxlength="160" autocomplete="off" placeholder="e.g. Start with a weekly summary email instead of a full dashboard"></div>
+          <div class="span2"><label for="d-item">What is it about? <span class="opt">(optional)</span></label><select id="d-item"></select></div>
+          <div class="span2"><label for="d-why">Why? <span class="opt">(the reasons, in a sentence or two)</span></label><textarea id="d-why" rows="2" maxlength="400" placeholder="e.g. Account managers already live in email, and a summary is cheap to try first."></textarea></div>
+          <div class="span2"><label for="d-considered">What else did you consider? <span class="opt">(optional)</span></label><textarea id="d-considered" rows="2" maxlength="300" placeholder="e.g. A full dashboard, or a shared spreadsheet"></textarea></div>
+          <div class="span2"><label for="d-change">What would change your mind? <span class="opt">(optional)</span></label><input id="d-change" type="text" maxlength="200" autocomplete="off" placeholder="e.g. If fewer than half of them open the email"></div>
+          <div><label for="d-owner">Who owns it? <span class="opt">(optional)</span></label><input id="d-owner" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Priya"></div>
+          <div><label for="d-decidedOn">Date decided</label><input id="d-decidedOn" type="date"></div>
+          <div class="span2"><label for="d-undo">How hard is it to undo?</label><select id="d-undo"></select></div>
+          <div class="span2">
+            <label for="d-review">Look at it again on <span class="opt">(optional)</span></label>
+            <div class="review-row">
+              <input id="d-review" type="date">
+              <div class="chips" role="group" aria-label="Quick review dates">
+                <button type="button" class="chip" data-months="1">In 1 month</button>
+                <button type="button" class="chip" data-months="3">In 3 months</button>
+                <button type="button" class="chip" data-months="6">In 6 months</button>
+              </div>
+            </div>
+            <p class="hint">Decisions are made with what you knew at the time. A date makes sure someone checks whether they still hold.</p>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn" id="d-submit">Save decision</button>
+          <button type="button" class="btn-quiet" id="d-cancel" hidden>Cancel</button>
+          <span id="d-msg" class="msg" role="alert"></span>
+        </div>
+      </form>
+    </section>
+
+    <section aria-labelledby="dListTitle">
+      <h3 id="dListTitle">2. Your decisions</h3>
+      <p id="dSummary" class="summary" role="status" aria-live="polite"></p>
+      <div id="searchWrap" class="search" hidden>
+        <label for="d-search">Search your decisions</label>
+        <input id="d-search" type="text" maxlength="80" autocomplete="off" placeholder="Search by words, owner, or the idea it is about">
+      </div>
+      <div id="dueWrap" hidden>
+        <h3 class="group-title">Due for a second look</h3>
+        <ol id="dueList" class="list"></ol>
+      </div>
+      <h3 class="group-title" id="restTitle" hidden>Everything else</h3>
+      <ol id="dList" class="list"></ol>
+      <div class="toolbar">
+        <button type="button" id="copyAllDecisions" class="btn-quiet">Copy all as text</button>
+        <span id="dStatus" class="msg" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="panel next" aria-labelledby="dNextTitle">
+      <h3 id="dNextTitle">That is the whole flow</h3>
+      <p>Next request on your desk? Start again with a Request Brief.</p>
+      <p><button type="button" class="btn" id="startNew">Start a new Request Brief &rarr;</button></p>
+    </section>
+  </section>
+
+  <details class="more data" id="dataPanel">
+    <summary>Your data</summary>
+    <p>Everything is saved in this browser only. Nothing is sent anywhere. Because it lives in one browser, export a copy now and then, or to move your work to another computer.</p>
+    <div class="toolbar">
+      <button type="button" id="exportData" class="btn-quiet">Export as a file</button>
+      <button type="button" id="importData" class="btn-quiet">Import from a file</button>
+      <button type="button" id="loadExample" class="btn-quiet">Load the example</button>
+      <button type="button" id="clearAll" class="btn-quiet danger">Clear everything</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+    <p id="dataStatus" class="msg" role="status" aria-live="polite"></p>
+  </details>
+
+  <footer>
+    Part of the <a href="../">Program Ops Toolkit</a>. Each stage is explained in its own write-up: <a href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/docs/request-to-problem">Request Brief</a>, <a href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/docs/the-cut-line">The Cut Line</a>, <a href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/docs/assumption-board">Assumption Board</a>, <a href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/docs/decision-log">Decision Log</a>.
+  </footer>
+  <noscript><p class="msg">This tool needs JavaScript to run.</p></noscript>
+</main>
+<script src="../assets/toolkit.js"></script>
+<script src="logic.js"></script>
+<script src="flow.js"></script>
+</body>
+</html>

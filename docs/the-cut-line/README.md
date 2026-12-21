@@ -2,7 +2,10 @@
 
 A tiny prioritization tool. List what you'd like to do, say how much time you have, and see what makes the cut.
 
-**[Open the tool →](https://mc1r-variant.github.io/program-ops-toolkit/the-cut-line/)**
+**[Open the tool →](https://mc1r-variant.github.io/program-ops-toolkit/flow/#cut)**
+
+> These four tools now live together in **[Decision Flow](../flow/)**, one app that keeps a single list of requests across all four stages. This write-up explains the stage; the old standalone page redirects there, and anything you saved is brought across automatically.
+
 
 ## Challenge
 
@@ -43,7 +46,7 @@ If you're a product or program manager and you try this, I'd like to hear what's
 
 ## Privacy
 
-Everything runs in your browser. Your list is saved in your browser's local storage and is never sent anywhere.
+Everything runs in your browser. Your list is saved in your browser's local storage, together with the rest of Decision Flow, and is never sent anywhere.
 
 ## License
 
