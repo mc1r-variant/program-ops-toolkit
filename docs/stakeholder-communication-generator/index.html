@@ -1,175 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📢 Stakeholder Communication Generator</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="issue.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stakeholder Communication Generator | Program Ops Toolkit</title>
+<meta name="description" content="Answer a few questions about a project and its audiences. Get a stakeholder matrix, message templates, escalation paths, and success metrics you can export as markdown.">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>📢 Stakeholder Communication Generator</h1>
-            <p class="subtitle">Build better project communications with customized stakeholder plans</p>
-        </header>
+<main>
+  <p class="back"><a href="../">&larr; Program Ops Toolkit</a></p>
+  <h1>Stakeholder Communication Generator</h1>
+  <p class="lede">Get the right message to the right people. Describe the project and who is involved, and get a communication plan to adapt, not a blank page to fill.</p>
 
-        <div class="form-container" id="formContainer">
-            <div class="step" id="step1">
-                <h2>📋 Project Details</h2>
-                
-                <div class="form-group">
-                    <label for="projectName">Project Name:</label>
-                    <input type="text" id="projectName" placeholder="Enter your project name">
-                </div>
+  <details class="more">
+    <summary>How the plan is worked out</summary>
+    <p>Your baseline cadence is the starting point for every group. From there:</p>
+    <ul>
+      <li>The project team hears one step more often, because they need the detail to do the work.</li>
+      <li>Executives hear one step less often, unless the project has a high impact on the organization.</li>
+      <li>Groups that are not always closely involved move to high engagement when the impact is high.</li>
+      <li>Message templates are matched to the groups you choose: an executive brief, a team update, an end-user announcement.</li>
+    </ul>
+    <p>Escalation paths and metric targets are common starting points. Change them to fit your organization.</p>
+  </details>
 
-                <div class="form-group">
-                    <label for="projectType">Project Type:</label>
-                    <select id="projectType">
-                        <option value="">Select project type...</option>
-                        <option value="Product Launch">Product Launch</option>
-                        <option value="System Migration">System Migration</option>
-                        <option value="Process Change">Process Change</option>
-                        <option value="Organizational Restructure">Organizational Restructure</option>
-                        <option value="Technology Implementation">Technology Implementation</option>
-                        <option value="Policy Update">Policy Update</option>
-                        <option value="Other">Other</option>
-                    </select>
-                </div>
+  <form id="planForm" novalidate>
+    <section class="panel" aria-labelledby="projTitle">
+      <h2 id="projTitle">1. The project</h2>
+      <div class="form-grid">
+        <div class="span2"><label for="name">Project name</label><input id="name" type="text" maxlength="120" autocomplete="off" placeholder="e.g. CRM migration"><p class="err" id="err-name" role="alert"></p></div>
+        <div><label for="type">Project type</label><select id="type"></select><p class="err" id="err-type" role="alert"></p></div>
+        <div><label for="phase">Current phase</label><select id="phase"></select><p class="err" id="err-phase" role="alert"></p></div>
+        <div><label for="duration">Duration</label><select id="duration"></select><p class="err" id="err-duration" role="alert"></p></div>
+        <div><label for="impact">Impact on the organization</label><select id="impact"></select><p class="err" id="err-impact" role="alert"></p></div>
+      </div>
+    </section>
 
-                <div class="form-group">
-                    <label for="projectPhase">Current Phase:</label>
-                    <select id="projectPhase">
-                        <option value="">Select current phase...</option>
-                        <option value="Planning/Initiation">Planning/Initiation</option>
-                        <option value="Design/Development">Design/Development</option>
-                        <option value="Testing/Validation">Testing/Validation</option>
-                        <option value="Implementation/Go-live">Implementation/Go-live</option>
-                        <option value="Post-launch/Stabilization">Post-launch/Stabilization</option>
-                    </select>
-                </div>
+    <section class="panel" aria-labelledby="whoTitle">
+      <h2 id="whoTitle">2. Who needs to hear about it?</h2>
+      <fieldset class="groups">
+        <legend class="sr">Stakeholder groups</legend>
+        <div id="groups" class="checkbox-grid"></div>
+      </fieldset>
+      <p class="err" id="err-groups" role="alert"></p>
+      <div class="form-grid cadence">
+        <div class="span2"><label for="frequency">Baseline cadence</label><select id="frequency"></select><p class="hint">Each group is adjusted from this. See how the plan is worked out, above.</p><p class="err" id="err-frequency" role="alert"></p></div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn">Generate the plan</button>
+        <button type="button" class="btn-quiet" id="loadExample">Load an example</button>
+        <button type="button" class="btn-quiet" id="reset">Clear</button>
+      </div>
+    </section>
+  </form>
 
-                <div class="form-group">
-                    <label for="projectDuration">Duration:</label>
-                    <select id="projectDuration">
-                        <option value="">Select duration...</option>
-                        <option value="Less than 1 month">Less than 1 month</option>
-                        <option value="1-3 months">1-3 months</option>
-                        <option value="3-6 months">3-6 months</option>
-                        <option value="6-12 months">6-12 months</option>
-                        <option value="More than 1 year">More than 1 year</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="impactLevel">Impact Level:</label>
-                    <select id="impactLevel">
-                        <option value="">Select impact level...</option>
-                        <option value="Low (minimal disruption)">Low (minimal disruption)</option>
-                        <option value="Medium (some workflow changes)">Medium (some workflow changes)</option>
-                        <option value="High (significant changes required)">High (significant changes required)</option>
-                    </select>
-                </div>
-
-                <button type="button" class="btn-primary" onclick="goToStep2()">Next: Select Stakeholders →</button>
-            </div>
-
-            <div class="step hidden" id="step2">
-                <h2>👥 Stakeholder Selection</h2>
-                <p>Select all stakeholder groups involved in your project:</p>
-                
-                <div class="checkbox-grid">
-                    <label class="checkbox-item">
-                        <input type="checkbox" value="Executive Leadership/C-Suite">
-                        <span>Executive Leadership/C-Suite</span>
-                    </label>
-                    <label class="checkbox-item">
-                        <input type="checkbox" value="Department Heads/Directors">
-                        <span>Department Heads/Directors</span>
-                    </label>
-                    <label class="checkbox-item">
-                        <input type="checkbox" value="Project Team Members">
-                        <span>Project Team Members</span>
-                    </label>
-                    <label class="checkbox-item">
-                        <input type="checkbox" value="End Users/Employees">
-                        <span>End Users/Employees</span>
-                    </label>
-                    <label class="checkbox-item">
-                        <input type="checkbox" value="IT/Technical Teams">
-                        <span>IT/Technical Teams</span>
-                    </label>
-                    <label class="checkbox-item">
-                        <input type="checkbox" value="Legal/Compliance">
-                        <span>Legal/Compliance</span>
-                    </label>
-                    <label class="checkbox-item">
-                        <input type="checkbox" value="HR/People Operations">
-                        <span>HR/People Operations</span>
-                    </label>
-                    <label class="checkbox-item">
-                        <input type="checkbox" value="External Vendors/Partners">
-                        <span>External Vendors/Partners</span>
-                    </label>
-                    <label class="checkbox-item">
-                        <input type="checkbox" value="Customer Support">
-                        <span>Customer Support</span>
-                    </label>
-                    <label class="checkbox-item">
-                        <input type="checkbox" value="Marketing/Communications">
-                        <span>Marketing/Communications</span>
-                    </label>
-                </div>
-
-                <div class="form-group">
-                    <label for="commFrequency">Communication Frequency:</label>
-                    <select id="commFrequency">
-                        <option value="">Select frequency...</option>
-                        <option value="Daily (high-frequency updates)">Daily (high-frequency updates)</option>
-                        <option value="Weekly (regular check-ins)">Weekly (regular check-ins)</option>
-                        <option value="Bi-weekly (moderate updates)">Bi-weekly (moderate updates)</option>
-                        <option value="Monthly (milestone-based)">Monthly (milestone-based)</option>
-                        <option value="As-needed (event-driven)">As-needed (event-driven)</option>
-                    </select>
-                </div>
-
-                <div class="button-group">
-                    <button type="button" class="btn-secondary" onclick="goToStep1()">← Back</button>
-                    <button type="button" class="btn-primary" onclick="generatePlan()">Generate Plan ✨</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="results-container hidden" id="resultsContainer">
-            <div class="results-header">
-                <h2>📊 Your Communication Plan</h2>
-                <div class="button-group">
-                    <button type="button" class="btn-secondary" onclick="startOver()">← Start Over</button>
-                    <button type="button" class="btn-primary" onclick="downloadPlan()">💾 Download Plan</button>
-                </div>
-            </div>
-
-            <div class="issue-controls">
-                <div class="form-group">
-                    <label for="issueRepo">GitHub repository (owner/repo):</label>
-                    <input type="text" id="issueRepo" value="mc1r-variant/program-ops-toolkit" placeholder="owner/repository" autocomplete="off">
-                    <p class="issue-help">Opens a pre-filled GitHub issue form. You can review and submit it there.</p>
-                </div>
-                <button type="button" class="btn-primary" onclick="createGitHubIssue()">Create Issue in GitHub ↗</button>
-            </div>
-
-            <div class="results-content" id="resultsContent">
-                <!-- Generated content will appear here -->
-            </div>
-        </div>
-
-        <footer>
-            <p>Part of the <a href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main">Program Ops Toolkit</a></p>
-            <p> <a href="https://github.com/mc1r-variant/stakeholder-communication-generator">CLI tool coming soon!</a></p>
-        </footer>
+  <section id="results" aria-labelledby="resTitle" hidden>
+    <div class="panel-head">
+      <h2 id="resTitle" tabindex="-1">Your communication plan</h2>
+    </div>
+    <div class="toolbar tight">
+      <button type="button" class="btn" id="copyPlan">Copy as markdown</button>
+      <button type="button" class="btn-quiet" id="downloadPlan">Download .md</button>
+      <span id="exportStatus" class="msg" role="status" aria-live="polite"></span>
     </div>
 
-    <script src="script.js"></script>
-    <script src="issue.js"></script>
+    <div class="panel" id="overview"></div>
+
+    <div class="panel">
+      <h3>Stakeholder matrix</h3>
+      <div class="table-wrap"><table class="matrix" id="matrix"></table></div>
+    </div>
+
+    <div class="panel">
+      <h3>Message templates</h3>
+      <div id="templates"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Escalation paths</h3>
+      <div id="escalation" class="levels"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Success metrics</h3>
+      <div class="metrics" id="metrics"></div>
+    </div>
+
+    <details class="more" id="issueBox">
+      <summary>Put this in a GitHub issue</summary>
+      <p>Opens a pre-filled new-issue form on a repository you choose. You review it and submit it there. Nothing is posted from this page.</p>
+      <div class="form-grid">
+        <div class="span2"><label for="repo">Repository <span class="opt">(owner/repo)</span></label><input id="repo" type="text" autocomplete="off" placeholder="e.g. your-org/your-repo"></div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn-quiet" id="openIssue">Open a pre-filled issue &nearr;</button>
+        <span id="issueMsg" class="msg" role="status" aria-live="polite"></span>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    Everything stays in your browser. Nothing is sent anywhere. Part of the <a href="../">Program Ops Toolkit</a>.
+  </footer>
+  <noscript><p class="msg">This tool needs JavaScript to run.</p></noscript>
+</main>
+<script src="../assets/toolkit.js"></script>
+<script src="plan.js"></script>
+<script src="generator.js"></script>
 </body>
 </html>

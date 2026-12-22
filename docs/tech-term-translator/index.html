@@ -1,19 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>💻📖 Tech Term Translator</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech Term Translator | Program Ops Toolkit</title>
+<meta name="description" content="Honest, slightly sarcastic translations of tech and corporate jargon, with commentary from a certain paperclip. A side project.">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>💻📖 Tech Term Translator</h1>
-  <p>Finally, honest definitions for your favorite tech jargon.</p>
-  <input type="text" id="termInput" placeholder="enter term in lowercase (e.g., microsoft teams)" />
-  <button id="translateBtn">Translate</button>
-  <div id="resultBox"></div>
-  <div id="clippyBox">
-    <p id="clippyQuote"> 📎 Clippy says: "It looks like you're trying to decode corporate and tech speak..."</p>
-  </div>
-  <script src="script.js"></script>
+<main>
+  <p class="back"><a href="../">&larr; Program Ops Toolkit</a></p>
+  <h1>Tech Term Translator</h1>
+  <p class="lede">Honest definitions for your least favorite jargon. A side project, and meant to be funny.</p>
+
+  <form id="form" class="panel" novalidate>
+    <label for="term">A buzzword or tool</label>
+    <div class="ask">
+      <input id="term" type="text" maxlength="60" autocomplete="off" list="termList" placeholder="e.g. circle back, synergy, microsoft teams">
+      <button type="submit" class="btn">Translate</button>
+    </div>
+    <datalist id="termList"></datalist>
+    <div class="toolbar">
+      <button type="button" class="btn-quiet" id="random">Surprise me</button>
+      <span id="count" class="hint inline"></span>
+    </div>
+  </form>
+
+  <section id="resultBox" class="result" aria-live="polite" hidden>
+    <p class="said" id="said"></p>
+    <p class="answer" id="answer"></p>
+    <div id="suggest" class="suggest" hidden>
+      <p class="hint">Did you mean:</p>
+      <ul id="suggestList" class="chips"></ul>
+    </div>
+  </section>
+
+  <aside class="clippy" aria-label="Clippy says">
+    <span class="clip" aria-hidden="true">&#128206;</span>
+    <p id="clippy"></p>
+  </aside>
+
+  <footer>
+    Part of the <a href="../">Program Ops Toolkit</a>. Tools named here belong to their respective owners, and the jokes are affectionate. Know a term that belongs? <a href="https://github.com/mc1r-variant/program-ops-toolkit/blob/main/docs/tech-term-translator/terms.js">Add it to terms.js</a>.
+  </footer>
+  <noscript><p class="msg">This tool needs JavaScript to run.</p></noscript>
+</main>
+<script src="../assets/toolkit.js"></script>
+<script src="terms.js"></script>
+<script src="lookup.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

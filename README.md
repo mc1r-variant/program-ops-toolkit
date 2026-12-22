@@ -4,25 +4,27 @@ Small, practical tools at the intersection of program management, operations, an
 
 **[Open the toolkit →](https://mc1r-variant.github.io/program-ops-toolkit/)**
 
-## A flow for product decisions
+## Decision Flow
 
-From a stakeholder's request to a recorded decision. Each tool works on its own and follows the flow below.
+From a stakeholder's request to a recorded decision, in one app. The four stages share one list of requests, so you carry an idea all the way through instead of re-entering it at each step.
 
-| Step | Tool | Problem addressed | Try it |
-|---|---|---|---|
-| 1 | **Request Brief** | Produces a reusable summary and next-step recommendation | [Open](https://mc1r-variant.github.io/program-ops-toolkit/request-to-problem/) · [Docs](docs/request-to-problem/) |
-| 2 | **The Cut Line** | Teams have more ideas than time, and a ranked list with no limit hides what you're choosing not to do. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/the-cut-line/) · [Docs](docs/the-cut-line/) |
-| 3 | **Assumption Board** | Plans depend on unchecked assumptions, and the risky ones get discovered too late. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/assumption-board/) · [Docs](docs/assumption-board/) |
-| 4 | **Decision Log** | The reasoning behind a decision is gone by the time someone asks. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/decision-log/) · [Docs](docs/decision-log/) |
+**[Open Decision Flow →](https://mc1r-variant.github.io/program-ops-toolkit/flow/)** · [How it works](docs/flow/)
 
-**Further tracking**: The core tools pass selected information between steps using links, while keeping data in the browser. For team-wide tracking, a future enhancement could let people turn a tool’s output into a GitHub issue and optionally add it to a project board. That would require explicit user submission and repository/project configuration; it is not currently implemented.
+| Stage | Problem addressed | Write-up |
+|---|---|---|
+| 1. **Request Brief** | People ask for solutions, and it is hard to ask questions or say no without sounding dismissive. | [Docs](docs/request-to-problem/) |
+| 2. **The Cut Line** | Teams have more ideas than time, and a ranked list with no limit hides what you're choosing not to do. | [Docs](docs/the-cut-line/) |
+| 3. **Assumption Board** | Plans depend on unchecked assumptions, and the risky ones get discovered too late. | [Docs](docs/assumption-board/) |
+| 4. **Decision Log** | The reasoning behind a decision is gone by the time someone asks. | [Docs](docs/decision-log/) |
+
+Your work is saved in your browser and never sent anywhere. You can export it to a file and import it elsewhere. Team-wide tracking is not built in: the Stakeholder Communication Generator can open a pre-filled GitHub issue, but Decision Flow does not.
 
 ## More tools
 
 | Tool | Problem it addresses | Try it |
 |---|---|---|
-| **Program Tracker template** | Deliverables, contracts and invoices live in different places, so slippage is noticed late. | [Template](templates/program-tracker/) |
 | **Stakeholder Communication Generator** | Communication plans get written from scratch under deadline pressure, so audiences get the wrong detail at the wrong cadence. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/stakeholder-communication-generator/) · [Docs](docs/stakeholder-communication-generator/) |
+| **Program Tracker template** | Deliverables, contracts and invoices live in different places, so slippage is noticed late. | [Template](templates/program-tracker/) |
 | **Tech Term Translator** *(side project)* | Jargon fatigue. Meant to be funny. | [Open](https://mc1r-variant.github.io/program-ops-toolkit/tech-term-translator/) · [Docs](docs/tech-term-translator/) |
 
 ## Why this exists
@@ -30,6 +32,16 @@ From a stakeholder's request to a recorded decision. Each tool works on its own 
 I come to this work from program and project management and operations, where I have focused on helping people navigate complex work, clarify what needs to happen, and make change stick. I am now building my product management skills, and this toolkit is a way to explore where those disciplines meet: understanding needs, deciding what to focus on, testing assumptions, and helping teams act on decisions.
 
 Each tool starts with a practical problem from program, project, or operations work. I design and build small tools to explore a useful approach, then review and test what I have made. This is a work in progress: part toolkit, part hands-on learning project.
+
+## Development
+
+There is no build step and no dependencies. The decision logic for each tool is kept apart from the page, so it can be tested directly:
+
+```
+npm test        # or: node --test
+```
+
+The site is the `docs/` folder, served by GitHub Pages. Shared styles and helpers are in `docs/assets/`.
 
 ## License
 

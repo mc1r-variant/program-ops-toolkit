@@ -2,9 +2,12 @@
 
 Someone asked for something. Turn that request into a reusable brief before deciding whether to explore it, learn more, or defer it.
 
-**[Open the tool →](https://mc1r-variant.github.io/program-ops-toolkit/request-to-problem/)**
+**[Open the tool →](https://mc1r-variant.github.io/program-ops-toolkit/flow/#brief)**
 
-This is step 1 of a four-step flow: **Request Brief** → [The Cut Line](../the-cut-line/) → [Assumption Board](../assumption-board/) → [Decision Log](../decision-log/).
+> These four tools now live together in **[Decision Flow](../flow/)**, one app that keeps a single list of requests across all four stages. This write-up explains the stage; the old standalone page redirects there, and anything you saved is brought across automatically.
+
+
+This is stage 1 of the flow: **Request Brief** → [The Cut Line](../the-cut-line/) → [Assumption Board](../assumption-board/) → [Decision Log](../decision-log/).
 
 ## Challenge
 
@@ -57,12 +60,12 @@ These are loose inspirations, not faithful implementations of any one method:
 - **Discovery is distinct from delivery.** Explore further means investigate or test assumptions, not approve a build.
 - **Success is explicit.** The brief asks what change would show that the underlying problem is solved.
 - **Timing is visible but not a promise.** A known date or event informs triage; an optional review date helps deferred work stay visible.
-- **The Cut Line handoff** carries the problem (or the request) and the suggested rating into The Cut Line through the link. Nothing is stored or sent anywhere; the link just pre-fills the form. Effort stays blank because this tool cannot estimate delivery work.
+- **The Cut Line handoff** is the same request, not a copy. A request you decide to explore appears in The Cut Line's "From your requests" panel with the suggested rating already chosen, and you add the days of work. Effort stays blank because this tool cannot estimate delivery work.
 - **Not included yet:** multi-request portfolio management, team sharing, and a formal response-time SLA.
 
 ## Privacy
 
-Everything runs in your browser. Inputs are saved in local storage and are not sent to a server. Existing saved answers from the earlier Request to Problem version are migrated locally when the renamed tool is first opened.
+Everything runs in your browser. Inputs are saved in your browser's local storage with the rest of Decision Flow and are not sent to a server. Answers saved by the earlier standalone versions are migrated locally the first time Decision Flow opens.
 
 ## License
 
