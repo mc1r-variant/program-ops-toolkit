@@ -1,11 +1,5 @@
 # Program Ops Toolkit
 
-Small, practical tools at the intersection of program management, operations, and product management: getting the right message to the right people, deciding what fits, and making change stick.
-
-**[Open the toolkit →](https://mc1r-variant.github.io/program-ops-toolkit/)**
-
-## From Intake to Delivery
-
 From a stakeholder's request to a finished project, in one app. Eight stages share one list, so you carry an idea from first ask to delivery instead of re-entering it at each step.
 
 **[Open From Intake to Delivery →](https://mc1r-variant.github.io/program-ops-toolkit/flow/)** · [Why it works this way](docs/flow/)
