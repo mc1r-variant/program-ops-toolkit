@@ -6,7 +6,7 @@ Small, practical tools at the intersection of program management, operations, an
 
 ## Decision Flow
 
-From a stakeholder's request to a recorded decision, in one app. The four stages share one list of requests, so you carry an idea all the way through instead of re-entering it at each step.
+From a stakeholder's request to a finished project, in one app. Eight stages share one list, so you carry an idea from first ask to delivery instead of re-entering it at each step.
 
 **[Open Decision Flow →](https://mc1r-variant.github.io/program-ops-toolkit/flow/)** · [How it works](docs/flow/)
 
@@ -16,8 +16,12 @@ From a stakeholder's request to a recorded decision, in one app. The four stages
 | 2. **The Cut Line** | Teams have more ideas than time, and a ranked list with no limit hides what you're choosing not to do. | [Docs](docs/the-cut-line/) |
 | 3. **Assumption Board** | Plans depend on unchecked assumptions, and the risky ones get discovered too late. | [Docs](docs/assumption-board/) |
 | 4. **Decision Log** | The reasoning behind a decision is gone by the time someone asks. | [Docs](docs/decision-log/) |
+| 5. **Project Plan** | A decision turns into work with no owner, no dates and no way to tell if it is on track. | [Docs](docs/flow/) |
+| 6. **Task Board** | Work gets stuck quietly, and nobody sees what is blocked or late until it matters. | [Docs](docs/flow/) |
+| 7. **Risks & Issues** | Problems are known to a few people, with no plan and no owner. | [Docs](docs/flow/) |
+| 8. **Status Report** | Status updates are written from memory, late, and say whatever is easiest. | [Docs](docs/flow/) |
 
-Your work is saved in your browser and never sent anywhere. You can export it to a file and import it elsewhere. Team-wide tracking is not built in: the Stakeholder Communication Generator can open a pre-filled GitHub issue, but Decision Flow does not.
+Your work is saved in your browser and never sent anywhere. You can export it to a file and import it elsewhere. Decision Flow is for one person managing their own work. Shared, team-wide tracking is not built in: that would need a server or a tool like GitHub Projects (the Program Tracker template below is one way to do it), and the Stakeholder Communication Generator can open a pre-filled GitHub issue.
 
 ## More tools
 
