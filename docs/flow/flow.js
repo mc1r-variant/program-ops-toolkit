@@ -10,8 +10,9 @@
   if (typeof window.__TODAY === 'string') L.setToday(window.__TODAY);
 
   var KEY = 'program-ops-toolkit:v1';
-  var STAGES = ['brief', 'cut', 'assumptions', 'decisions'];
-  var TITLES = { brief: 'Request Brief', cut: 'The Cut Line', assumptions: 'Assumption Board', decisions: 'Decision Log' };
+  var STAGES = ['brief', 'cut', 'assumptions', 'decisions', 'plan', 'track', 'risks', 'status'];
+  var TITLES = { brief: 'Request Brief', cut: 'The Cut Line', assumptions: 'Assumption Board', decisions: 'Decision Log',
+    plan: 'Project Plan', track: 'Task Board', risks: 'Risks & Issues', status: 'Status Report' };
   var B_FIELDS = ['request', 'asker', 'who', 'goal', 'today', 'success', 'evidence', 'reach', 'pain', 'timing', 'reviewBy'];
 
   var state;
@@ -25,6 +26,7 @@
   var aItemTouched = false;   // has the person chosen the form's "What is it about?" themselves?
   var pendingDecisionItem = '';
   var intakeDraft = {};      // numbers typed into "From your requests" rows
+  var D;                     // the delivery stages (delivery.js), created at the bottom
 
   // ---------- storage ----------
   function save() { T.storage.set(KEY, JSON.stringify(state)); }
@@ -54,7 +56,7 @@
     state = L.exampleState(); // shown, but not saved until the person changes something
   }
 
-  function resetView() { activeId = null; formFor = null; aFilter = 'all'; editingA = null; editingD = null; intakeDraft = {}; }
+  function resetView() { activeId = null; formFor = null; aFilter = 'all'; editingA = null; editingD = null; intakeDraft = {}; if (D) D.reset(); }
 
   // ---------- small DOM helpers ----------
   function fillSelect(sel, pairs, selected) {
@@ -165,6 +167,10 @@
     count('cut', state.items.filter(function (i) { return i.inPlay; }).length);
     count('assumptions', state.assumptions.filter(L.isActiveAssumption).length);
     count('decisions', state.decisions.length);
+    count('plan', state.projects.length);
+    count('track', state.tasks.filter(function (t) { return t.status !== 'done'; }).length);
+    count('risks', state.raid.filter(L.isOpenRaid).length);
+    D.shell(stage);
     $('exampleBanner').hidden = !state.example;
     STAGES.forEach(function (s) { $('stage-' + s).hidden = s !== stage; });
   }
@@ -218,7 +224,8 @@
     if (stage === 'brief') renderBrief();
     else if (stage === 'cut') renderCut(focus);
     else if (stage === 'assumptions') renderAssumptions(focus);
-    else renderDecisions(focus);
+    else if (stage === 'decisions') renderDecisions(focus);
+    else D.render(stage, focus);
   }
 
   // =====================================================================
@@ -1146,7 +1153,7 @@
   // =====================================================================
   // Your data, the example banner, and keeping tabs in sync
   // =====================================================================
-  function hasData() { return state.items.length || state.assumptions.length || state.decisions.length; }
+  function hasData() { return state.items.length || state.assumptions.length || state.decisions.length || state.projects.length; }
   function replaceState(next) {
     state = next;
     $('d-search').value = '';
@@ -1164,7 +1171,7 @@
       c.decisions.forEach(function (d) { delete d.id; });
       return JSON.stringify(c);
     }
-    var mine = state.items.length + state.assumptions.length + state.decisions.length;
+    var mine = state.items.length + state.assumptions.length + state.decisions.length + state.projects.length;
     var untouched = fingerprint(state) === fingerprint(L.exampleState());
     if (mine && !untouched && !window.confirm('This removes the example and anything you have added or changed since. Continue?')) return;
     replaceState(L.emptyState());
@@ -1189,17 +1196,20 @@
     reader.onload = function () {
       var raw;
       try { raw = JSON.parse(String(reader.result)); } catch (e) { raw = null; }
-      var looksRight = raw && typeof raw === 'object' && (Array.isArray(raw.items) || Array.isArray(raw.assumptions) || Array.isArray(raw.decisions));
+      var looksRight = raw && typeof raw === 'object' && (Array.isArray(raw.items) || Array.isArray(raw.assumptions) || Array.isArray(raw.decisions) || Array.isArray(raw.projects));
       if (!looksRight) { T.say($('dataStatus'), 'That file does not look like a Decision Flow export.', false); return; }
       var next = L.cleanState(raw);
       next.example = false;
       if (hasData() && !window.confirm('Replace what is here with the contents of this file?')) return;
       replaceState(next);
       function count(a) { return Array.isArray(a) ? a.length : 0; }
-      var left = (count(raw.items) - next.items.length) + (count(raw.assumptions) - next.assumptions.length) + (count(raw.decisions) - next.decisions.length);
+      var left = 0;
+      ['items', 'assumptions', 'decisions', 'projects', 'milestones', 'tasks', 'raid', 'updates'].forEach(function (k) { left += count(raw[k]) - next[k].length; });
       T.say($('dataStatus'), 'Imported ' + next.items.length + ' ' + plural(next.items.length, 'request', 'requests') + ', ' +
-        next.assumptions.length + ' ' + plural(next.assumptions.length, 'assumption', 'assumptions') + ' and ' +
-        next.decisions.length + ' ' + plural(next.decisions.length, 'decision', 'decisions') + '.' +
+        next.assumptions.length + ' ' + plural(next.assumptions.length, 'assumption', 'assumptions') + ', ' +
+        next.decisions.length + ' ' + plural(next.decisions.length, 'decision', 'decisions') + ', ' +
+        next.projects.length + ' ' + plural(next.projects.length, 'project', 'projects') + ' and ' +
+        next.tasks.length + ' ' + plural(next.tasks.length, 'task', 'tasks') + '.' +
         (left > 0 ? ' ' + left + ' ' + plural(left, 'entry was', 'entries were') + ' left out because ' + plural(left, 'it was', 'they were') + ' over the limit or not valid.' : ''), left <= 0);
     };
     reader.onerror = function () { T.say($('dataStatus'), 'Could not read that file.', false); };
@@ -1211,7 +1221,7 @@
     go('brief');
   });
   $('clearAll').addEventListener('click', function () {
-    if (hasData() && !window.confirm('Remove everything: requests, assumptions and decisions?')) return;
+    if (hasData() && !window.confirm('Remove everything: requests, assumptions, decisions and projects?')) return;
     replaceState(L.emptyState());
     T.say($('dataStatus'), 'Cleared.', true);
   });
@@ -1224,6 +1234,7 @@
     formFor = null;
     if (editingA && !L.findById(state.assumptions, editingA)) resetAssumptionForm();
     if (editingD && !L.findById(state.decisions, editingD)) resetDecisionForm();
+    D.sync();
     render();
   });
 
@@ -1234,6 +1245,15 @@
   });
 
   // ---------- start ----------
+  D = window.FlowDelivery({
+    L: L, T: T, $: $, el: el,
+    button: button, selectField: selectField, line: line, fillSelect: fillSelect, focusTarget: focusTarget,
+    getState: function () { return state; },
+    save: save,
+    render: function (focus) { render(focus); },
+    go: go,
+    stage: function () { return stage; }
+  });
   fillSelect($('b-evidence'), [['', 'Choose one']].concat(L.EVIDENCE), '');
   fillSelect($('b-reach'), [['', 'Choose one']].concat(L.REACH), '');
   fillSelect($('b-pain'), [['', 'Choose one']].concat(L.PAIN), '');

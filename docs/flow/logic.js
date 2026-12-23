@@ -6,7 +6,14 @@
  *   { v, capacity, cutMode, example,
  *     items:       [{ id, name, createdAt, brief{...}, cut{value,days}, inPlay }],
  *     assumptions: [{ id, itemId, name, impact, sure, test, owner, due, status }],
- *     decisions:   [{ id, itemId, decision, why, considered, change, owner, decidedOn, undo, review, status }] }
+ *     decisions:   [{ id, itemId, decision, why, considered, change, owner, decidedOn, undo, review, status }],
+ *     projects:    [{ id, itemId, name, goal, owner, sponsor, start, end, status }],
+ *     milestones:  [{ id, projectId, name, due, doneOn }],
+ *     tasks:       [{ id, projectId, milestoneId, title, owner, due, status, doneOn, notes }],
+ *     raid:        [{ id, projectId, kind, title, likelihood, impact, owner, due, response, status, closedOn, fromAssumption }],
+ *     updates:     [{ id, projectId, date, rag, summary, done, next, attention }] }
+ *
+ * The first four lists are the decide stages. The last five are the deliver stages.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -15,7 +22,7 @@
   'use strict';
 
   var VERSION = 1;
-  var LIMITS = { items: 100, assumptions: 200, decisions: 200 };
+  var LIMITS = { items: 100, assumptions: 200, decisions: 200, projects: 30, milestones: 300, tasks: 1000, raid: 500, updates: 300 };
 
   // ---------- option lists ----------
   var EVIDENCE = [['one', 'Just this one request'], ['few', 'A few people have mentioned it'], ['seen', 'I have seen it happen myself'], ['data', 'I have numbers or records']];
@@ -41,6 +48,14 @@
   var UNDO = [['easy', 'Easy to undo'], ['costly', 'Possible, but it would cost us'], ['hard', 'Hard to undo']];
   var D_STATUS = [['active', 'In effect'], ['replaced', 'Replaced by a newer decision'], ['dropped', 'Dropped']];
   var D_STATUS_SHORT = { active: 'In effect', replaced: 'Replaced', dropped: 'Dropped' };
+
+  var P_STATUS = [['planning', 'Planning'], ['active', 'In progress'], ['hold', 'On hold'], ['done', 'Done'], ['cancelled', 'Cancelled']];
+  var T_STATUS = [['todo', 'To do'], ['doing', 'In progress'], ['blocked', 'Blocked'], ['done', 'Done']];
+  var RAID_KIND = [['risk', 'Risk'], ['issue', 'Issue'], ['dependency', 'Dependency']];
+  var LEVEL = [['low', 'Low'], ['medium', 'Medium'], ['high', 'High']];
+  var LEVEL_N = { low: 1, medium: 2, high: 3 };
+  var R_STATUS = [['open', 'Open'], ['mitigating', 'Being handled'], ['closed', 'Closed']];
+  var RAG = [['green', 'On track'], ['amber', 'At risk'], ['red', 'Off track']];
 
   var BRIEF_TEXT = { request: 160, asker: 60, who: 120, goal: 300, today: 300, success: 300 };
 
@@ -196,7 +211,7 @@
   }
 
   function emptyState() {
-    return { v: VERSION, capacity: 20, cutMode: 'auto', example: false, items: [], assumptions: [], decisions: [] };
+    return { v: VERSION, capacity: 20, cutMode: 'auto', example: false, items: [], assumptions: [], decisions: [], projects: [], milestones: [], tasks: [], raid: [], updates: [] };
   }
 
   function cleanState(raw) {
@@ -208,7 +223,7 @@
     out.example = raw.example === true;
     var used = {};
     var referenced = {};
-    [].concat(Array.isArray(raw.assumptions) ? raw.assumptions : [], Array.isArray(raw.decisions) ? raw.decisions : []).forEach(function (r) {
+    [].concat(Array.isArray(raw.assumptions) ? raw.assumptions : [], Array.isArray(raw.decisions) ? raw.decisions : [], Array.isArray(raw.projects) ? raw.projects : []).forEach(function (r) {
       if (r && typeof r.itemId === 'string') referenced[r.itemId] = true;
     });
     (Array.isArray(raw.items) ? raw.items : []).slice(0, LIMITS.items).forEach(function (r) {
@@ -225,6 +240,7 @@
       var d = cleanDecision(r, used, itemIds);
       if (d) out.decisions.push(d);
     });
+    cleanDelivery(raw, out, used, itemIds);
     return out;
   }
 
@@ -271,6 +287,7 @@
     state.items = state.items.filter(function (it) { return it.id !== id; });
     state.assumptions.forEach(function (a) { if (a.itemId === id) a.itemId = ''; });
     state.decisions.forEach(function (d) { if (d.itemId === id) d.itemId = ''; });
+    state.projects.forEach(function (p) { if (p.itemId === id) p.itemId = ''; });
   }
 
   // ---------- Request Brief ----------
@@ -658,10 +675,422 @@
       if (d.why) out.push('     Why: ' + d.why);
       if (d.review && d.status === 'active') out.push('     Second look: ' + d.review);
     });
+
+    var ps = projectsFor(state, it.id);
+    out.push('', '5. Delivery' + (ps.length ? ' (' + ps.length + ' ' + plural(ps.length, 'project', 'projects') + ')' : ''));
+    if (!ps.length) out.push('   No project started.');
+    ps.forEach(function (p) {
+      out.push('   - ' + p.name + ' (' + labelOf(P_STATUS, p.status) + ')');
+      out.push('     Progress: ' + progressLine(state, p.id));
+      var nm = nextMilestone(state, p.id);
+      if (nm) out.push('     Next milestone: ' + nm.name + (nm.due ? ', ' + nm.due : ''));
+      var lu = latestUpdate(state, p.id);
+      if (lu) out.push('     Last update (' + lu.date + '): ' + labelOf(RAG, lu.rag));
+      var openRisks = raidFor(state, p.id).filter(isOpenRaid).length;
+      if (openRisks) out.push('     Open risks and issues: ' + openRisks);
+    });
     return out.join('\n');
   }
 
-  // ---------- example data: one story that runs through all four stages ----------
+  // =====================================================================
+  // DELIVERY: projects, milestones, tasks, risks and issues, status updates
+  // =====================================================================
+  function isoOrEmpty(v) { return parseISO(v) ? v : ''; }
+
+  function cleanProject(r, used, itemIds) {
+    if (!r || typeof r !== 'object') return null;
+    var name = str(r.name, 120);
+    if (!name) return null;
+    var start = isoOrEmpty(r.start);
+    var end = isoOrEmpty(r.end);
+    if (start && end && end < start) end = '';
+    return {
+      id: takeId(r, 'p', used),
+      itemId: typeof r.itemId === 'string' && itemIds[r.itemId] ? r.itemId : '',
+      name: name,
+      goal: str(r.goal, 300),
+      owner: str(r.owner, 60),
+      sponsor: str(r.sponsor, 60),
+      start: start,
+      end: end,
+      status: validIn(P_STATUS, r.status) ? r.status : 'planning'
+    };
+  }
+  function cleanMilestone(r, used, projectIds) {
+    if (!r || typeof r !== 'object') return null;
+    var name = str(r.name, 100);
+    if (!name || typeof r.projectId !== 'string' || !projectIds[r.projectId]) return null;
+    var doneOn = isoOrEmpty(r.doneOn) || (r.done === true ? today() : '');
+    return { id: takeId(r, 'm', used), projectId: r.projectId, name: name, due: isoOrEmpty(r.due), doneOn: doneOn };
+  }
+  function cleanTask(r, used, projectIds, milestones) {
+    if (!r || typeof r !== 'object') return null;
+    var title = str(r.title, 140);
+    if (!title || typeof r.projectId !== 'string' || !projectIds[r.projectId]) return null;
+    var ms = typeof r.milestoneId === 'string' ? milestones[r.milestoneId] : null;
+    var status = validIn(T_STATUS, r.status) ? r.status : 'todo';
+    return {
+      id: takeId(r, 't', used),
+      projectId: r.projectId,
+      milestoneId: ms === r.projectId ? r.milestoneId : '',
+      title: title,
+      owner: str(r.owner, 60),
+      due: isoOrEmpty(r.due),
+      status: status,
+      doneOn: status === 'done' ? (isoOrEmpty(r.doneOn) || today()) : '',
+      notes: str(r.notes, 300)
+    };
+  }
+  function cleanRaid(r, used, projectIds, assumptionIds) {
+    if (!r || typeof r !== 'object') return null;
+    var title = str(r.title, 140);
+    if (!title || typeof r.projectId !== 'string' || !projectIds[r.projectId]) return null;
+    var kind = validIn(RAID_KIND, r.kind) ? r.kind : 'risk';
+    var status = validIn(R_STATUS, r.status) ? r.status : 'open';
+    return {
+      id: takeId(r, 'r', used),
+      projectId: r.projectId,
+      kind: kind,
+      title: title,
+      // Only a risk is uncertain. An issue is happening and a dependency is a fact, so both count as certain.
+      likelihood: kind === 'risk' ? (validIn(LEVEL, r.likelihood) ? r.likelihood : 'medium') : 'high',
+      impact: validIn(LEVEL, r.impact) ? r.impact : 'medium',
+      owner: str(r.owner, 60),
+      due: isoOrEmpty(r.due),
+      response: str(r.response, 300),
+      status: status,
+      closedOn: status === 'closed' ? (isoOrEmpty(r.closedOn) || today()) : '',
+      fromAssumption: typeof r.fromAssumption === 'string' && assumptionIds[r.fromAssumption] ? r.fromAssumption : ''
+    };
+  }
+  function cleanUpdate(r, used, projectIds) {
+    if (!r || typeof r !== 'object') return null;
+    if (typeof r.projectId !== 'string' || !projectIds[r.projectId]) return null;
+    var u = {
+      id: takeId(r, 'u', used),
+      projectId: r.projectId,
+      date: isoOrEmpty(r.date) || today(),
+      rag: validIn(RAG, r.rag) ? r.rag : 'green',
+      summary: str(r.summary, 400),
+      done: str(r.done, 800),
+      next: str(r.next, 800),
+      attention: str(r.attention, 800)
+    };
+    return (u.summary || u.done || u.next || u.attention) ? u : null;
+  }
+
+  function cleanDelivery(raw, out, used, itemIds) {
+    var assumptionIds = {};
+    out.assumptions.forEach(function (a) { assumptionIds[a.id] = true; });
+    function take(key, limit, fn) {
+      (Array.isArray(raw[key]) ? raw[key] : []).slice(0, limit).forEach(function (r) {
+        var rec = fn(r);
+        if (rec) out[key].push(rec);
+      });
+    }
+    var projectIds = {};
+    take('projects', LIMITS.projects, function (r) { return cleanProject(r, used, itemIds); });
+    out.projects.forEach(function (p) { projectIds[p.id] = true; });
+    take('milestones', LIMITS.milestones, function (r) { return cleanMilestone(r, used, projectIds); });
+    var milestoneProject = {};
+    out.milestones.forEach(function (m) { milestoneProject[m.id] = m.projectId; });
+    take('tasks', LIMITS.tasks, function (r) { return cleanTask(r, used, projectIds, milestoneProject); });
+    take('raid', LIMITS.raid, function (r) { return cleanRaid(r, used, projectIds, assumptionIds); });
+    take('updates', LIMITS.updates, function (r) { return cleanUpdate(r, used, projectIds); });
+  }
+
+  // The app builds and edits delivery records through the same cleaning as loading and import,
+  // so a record made by hand can never be less valid than one that was imported.
+  function makeRecord(state, key, rec) {
+    var raw = { items: state.items, assumptions: state.assumptions, projects: state.projects, milestones: state.milestones };
+    raw[key] = [rec];
+    return cleanState(raw)[key][0] || null;
+  }
+  function updateRecord(state, key, target, changes) {
+    var clean = makeRecord(state, key, Object.assign({}, target, changes));
+    if (!clean) return false;
+    Object.keys(clean).forEach(function (k) { target[k] = clean[k]; });
+    return true;
+  }
+
+  function removeProject(state, id) {
+    function not(x) { return x.projectId !== id; }
+    state.projects = state.projects.filter(function (p) { return p.id !== id; });
+    state.milestones = state.milestones.filter(not);
+    state.tasks = state.tasks.filter(not);
+    state.raid = state.raid.filter(not);
+    state.updates = state.updates.filter(not);
+  }
+  function removeMilestone(state, id) {
+    state.milestones = state.milestones.filter(function (m) { return m.id !== id; });
+    state.tasks.forEach(function (t) { if (t.milestoneId === id) t.milestoneId = ''; });
+  }
+  function projectsFor(state, itemId) { return state.projects.filter(function (p) { return p.itemId === itemId; }); }
+
+  // A new project starts from a request when there is one, so nothing is typed twice.
+  function newProjectFields(state, itemId) {
+    var it = findById(state.items, itemId);
+    var b = it ? it.brief : null;
+    return {
+      itemId: it ? it.id : '',
+      name: it ? itemName(it) : '',
+      goal: b ? (b.goal || b.success || '') : '',
+      owner: '', sponsor: b ? (b.asker || '') : '',
+      start: today(),
+      end: it && it.cut && it.cut.days ? addDays(today(), Math.max(7, Math.ceil(it.cut.days / 5) * 7)) : '',
+      status: 'planning'
+    };
+  }
+  function madeTheCut(state) {
+    var c = computeCut(state);
+    return c.hasCapacity ? c.list.slice(0, c.cut) : [];
+  }
+  // Requests that made the cut and have no project yet.
+  function readyToStart(state) {
+    return madeTheCut(state).filter(function (it) { return !projectsFor(state, it.id).length; });
+  }
+
+  // ---------- dates for delivery ----------
+  function dueInfo(iso, finished) {
+    if (!iso) return { text: 'No date', overdue: false, none: true };
+    if (finished) return { text: fmtDate(iso), overdue: false };
+    var n = daysFromToday(iso);
+    if (n === 0) return { text: 'Due today', overdue: false };
+    if (n > 0) return { text: 'Due ' + fmtDate(iso) + ' (in ' + n + ' ' + plural(n, 'day', 'days') + ')', overdue: false };
+    var k = -n;
+    return { text: 'Overdue: was due ' + fmtDate(iso) + ' (' + k + ' ' + plural(k, 'day', 'days') + ' ago)', overdue: true };
+  }
+  function isLateTask(t) { return t.status !== 'done' && !!t.due && t.due < today(); }
+  function isLateMilestone(m) { return !m.doneOn && !!m.due && m.due < today(); }
+  function byDue(a, b) {
+    if (a.due && b.due && a.due !== b.due) return a.due < b.due ? -1 : 1;
+    if (a.due && !b.due) return -1;
+    if (!a.due && b.due) return 1;
+    return 0;
+  }
+
+  // ---------- milestones and tasks ----------
+  function milestonesFor(state, pid) {
+    return state.milestones.filter(function (m) { return m.projectId === pid; }).sort(byDue);
+  }
+  function tasksFor(state, pid) { return state.tasks.filter(function (t) { return t.projectId === pid; }); }
+  function raidFor(state, pid) { return state.raid.filter(function (r) { return r.projectId === pid; }); }
+  function updatesFor(state, pid) {
+    // Newest first. Updates saved on the same day keep the order they were saved in.
+    return state.updates.map(function (u, i) { return { u: u, i: i }; })
+      .filter(function (x) { return x.u.projectId === pid; })
+      .sort(function (a, b) { return a.u.date === b.u.date ? b.i - a.i : (a.u.date < b.u.date ? 1 : -1); })
+      .map(function (x) { return x.u; });
+  }
+  function latestUpdate(state, pid) { return updatesFor(state, pid)[0] || null; }
+
+  function setTaskStatus(t, status) {
+    if (!validIn(T_STATUS, status)) return false;
+    t.status = status;
+    t.doneOn = status === 'done' ? (t.doneOn || today()) : '';
+    return true;
+  }
+  function setMilestoneDone(m, done) { m.doneOn = done ? (m.doneOn || today()) : ''; }
+
+  function projectProgress(state, pid) {
+    var tasks = tasksFor(state, pid);
+    var p = { total: tasks.length, todo: 0, doing: 0, blocked: 0, done: 0, late: 0, pct: 0 };
+    tasks.forEach(function (t) {
+      p[t.status] += 1;
+      if (isLateTask(t)) p.late += 1;
+    });
+    p.pct = p.total ? Math.round(p.done / p.total * 100) : 0;
+    return p;
+  }
+  function milestoneProgress(state, m) {
+    var tasks = state.tasks.filter(function (t) { return t.milestoneId === m.id; });
+    var done = tasks.filter(function (t) { return t.status === 'done'; }).length;
+    return { total: tasks.length, done: done, pct: tasks.length ? Math.round(done / tasks.length * 100) : 0 };
+  }
+  function nextMilestone(state, pid) {
+    return milestonesFor(state, pid).filter(function (m) { return !m.doneOn; })[0] || null;
+  }
+  function progressLine(state, pid) {
+    var p = projectProgress(state, pid);
+    if (!p.total) return 'No tasks yet.';
+    var parts = [p.done + ' of ' + p.total + ' ' + plural(p.total, 'task', 'tasks') + ' done (' + p.pct + '%)'];
+    if (p.blocked) parts.push(p.blocked + ' blocked');
+    if (p.late) parts.push(p.late + ' overdue');
+    return parts.join(', ') + '.';
+  }
+
+  function taskMatches(t, filter) {
+    if (!filter) return true;
+    if (filter.owner === '__none' && t.owner) return false;
+    if (filter.owner && filter.owner !== '__none' && t.owner.toLowerCase() !== filter.owner.toLowerCase()) return false;
+    if (filter.milestone === '__none' && t.milestoneId) return false;
+    if (filter.milestone && filter.milestone !== '__none' && t.milestoneId !== filter.milestone) return false;
+    return true;
+  }
+  function boardColumns(state, pid, filter) {
+    var cols = { todo: [], doing: [], blocked: [], done: [] };
+    tasksFor(state, pid).filter(function (t) { return taskMatches(t, filter); }).forEach(function (t) { cols[t.status].push(t); });
+    ['todo', 'doing', 'blocked'].forEach(function (k) {
+      cols[k] = cols[k].map(function (t, i) { return { t: t, i: i }; }).sort(function (a, b) {
+        var la = isLateTask(a.t), lb = isLateTask(b.t);
+        if (la !== lb) return la ? -1 : 1;
+        return byDue(a.t, b.t) || a.i - b.i;
+      }).map(function (x) { return x.t; });
+    });
+    cols.done.sort(function (a, b) { return a.doneOn < b.doneOn ? 1 : (a.doneOn > b.doneOn ? -1 : 0); });
+    return cols;
+  }
+  function taskOwners(state, pid) {
+    var seen = {};
+    var out = [];
+    tasksFor(state, pid).forEach(function (t) {
+      var k = t.owner.toLowerCase();
+      if (t.owner && !seen[k]) { seen[k] = true; out.push(t.owner); }
+    });
+    return out.sort(function (a, b) { return a.localeCompare(b); });
+  }
+
+  // ---------- risks and issues ----------
+  function raidScore(r) { return LEVEL_N[r.likelihood] * LEVEL_N[r.impact]; }
+  function raidBand(score) { return score >= 6 ? 'high' : (score >= 3 ? 'medium' : 'low'); }
+  function isOpenRaid(r) { return r.status !== 'closed'; }
+  function raidSplit(state, pid, kind) {
+    var all = raidFor(state, pid).filter(function (r) { return !kind || r.kind === kind; });
+    var open = all.filter(isOpenRaid).sort(function (a, b) {
+      return (raidScore(b) - raidScore(a)) || byDue(a, b) || a.title.localeCompare(b.title);
+    });
+    var closed = all.filter(function (r) { return !isOpenRaid(r); }).sort(function (a, b) { return a.closedOn < b.closedOn ? 1 : (a.closedOn > b.closedOn ? -1 : 0); });
+    return { open: open, closed: closed };
+  }
+  function raidSummary(state, pid) {
+    var open = raidFor(state, pid).filter(isOpenRaid);
+    if (!raidFor(state, pid).length) return 'Nothing logged yet. Add what could go wrong, what already has, and what you are waiting on.';
+    if (!open.length) return 'Nothing open. Everything logged has been closed.';
+    var high = open.filter(function (r) { return raidBand(raidScore(r)) === 'high'; }).length;
+    return open.length + ' open. ' + (high ? high + ' ' + plural(high, 'is', 'are') + ' high priority.' : 'None are high priority.');
+  }
+  var LIKELIHOOD_FROM_SURE = { guess: 'high', hints: 'medium', solid: 'low' };
+  var IMPACT_FROM_ASSUMPTION = { sink: 'high', big: 'medium', small: 'low' };
+  // An assumption you have not checked is a risk to the project. Turn it into one.
+  function raidFromAssumption(a) {
+    return {
+      kind: 'risk', title: a.name, likelihood: LIKELIHOOD_FROM_SURE[a.sure] || 'medium', impact: IMPACT_FROM_ASSUMPTION[a.impact] || 'medium',
+      owner: a.owner, due: a.due, response: a.test ? 'Check: ' + a.test : '', status: 'open', fromAssumption: a.id
+    };
+  }
+  function untrackedAssumptions(state, pid) {
+    var p = findById(state.projects, pid);
+    if (!p || !p.itemId) return [];
+    var tracked = {};
+    raidFor(state, pid).forEach(function (r) { if (r.fromAssumption) tracked[r.fromAssumption] = true; });
+    return activeAssumptions(state, p.itemId).filter(function (a) { return !tracked[a.id]; });
+  }
+
+  // ---------- health and status updates ----------
+  function suggestRag(state, pid) {
+    var red = [], amber = [];
+    var p = findById(state.projects, pid);
+    var open = raidFor(state, pid).filter(isOpenRaid);
+    milestonesFor(state, pid).filter(isLateMilestone).forEach(function (m) {
+      var days = -daysFromToday(m.due);
+      (days > 7 ? red : amber).push('Milestone \u201c' + m.name + '\u201d is ' + days + ' ' + plural(days, 'day', 'days') + ' late');
+    });
+    if (p && p.end && p.end < today() && p.status !== 'done' && p.status !== 'cancelled') red.push('The target end date has passed');
+    var prog = projectProgress(state, pid);
+    if (prog.late >= 3) red.push(prog.late + ' tasks are overdue');
+    else if (prog.late) amber.push(prog.late + ' ' + plural(prog.late, 'task is', 'tasks are') + ' overdue');
+    if (prog.blocked) amber.push(prog.blocked + ' ' + plural(prog.blocked, 'task is', 'tasks are') + ' blocked');
+    open.forEach(function (r) {
+      if (raidBand(raidScore(r)) !== 'high') return;
+      if (r.kind === 'issue' && r.impact === 'high') red.push('High-impact issue: ' + r.title);
+      else amber.push('High-priority ' + r.kind + ': ' + r.title);
+    });
+    var rag = red.length ? 'red' : (amber.length ? 'amber' : 'green');
+    return { rag: rag, reasons: red.concat(amber) };
+  }
+
+  function bullets(lines, max) {
+    if (!lines.length) return '';
+    var shown = lines.slice(0, max).map(function (l) { return '- ' + l; });
+    if (lines.length > max) shown.push('- and ' + (lines.length - max) + ' more');
+    return shown.join('\n');
+  }
+  function who(t) { return t.owner ? ' (' + t.owner + ')' : ''; }
+
+  // Writes the first draft of a status update from the data. The person edits it before saving.
+  function statusDraft(state, pid) {
+    var last = latestUpdate(state, pid);
+    var since = last ? last.date : addDays(today(), -14);
+    var horizon = addDays(today(), 14);
+    var sug = suggestRag(state, pid);
+
+    var done = [];
+    milestonesFor(state, pid).forEach(function (m) { if (m.doneOn && m.doneOn > since) done.push('Milestone reached: ' + m.name); });
+    tasksFor(state, pid).filter(function (t) { return t.status === 'done' && t.doneOn > since; })
+      .sort(function (a, b) { return a.doneOn < b.doneOn ? -1 : 1; })
+      .forEach(function (t) { done.push(t.title + who(t)); });
+
+    var next = [];
+    milestonesFor(state, pid).forEach(function (m) {
+      if (!m.doneOn && m.due && m.due >= today() && m.due <= horizon) next.push('Milestone: ' + m.name + ' on ' + fmtDate(m.due));
+    });
+    tasksFor(state, pid).filter(function (t) { return t.status !== 'done' && t.due && t.due >= today() && t.due <= horizon; })
+      .sort(byDue).forEach(function (t) { next.push(t.title + who(t) + ', due ' + fmtDate(t.due)); });
+
+    var attention = [];
+    milestonesFor(state, pid).filter(isLateMilestone).forEach(function (m) { attention.push('Milestone late: ' + m.name + ' (was due ' + fmtDate(m.due) + ')'); });
+    tasksFor(state, pid).filter(isLateTask).sort(byDue).forEach(function (t) { attention.push('Overdue: ' + t.title + who(t) + ', was due ' + fmtDate(t.due) + (t.status === 'blocked' ? '. Blocked' + (t.notes ? ': ' + t.notes : '') : '')); });
+    tasksFor(state, pid).filter(function (t) { return t.status === 'blocked' && !isLateTask(t); })
+      .forEach(function (t) { attention.push('Blocked: ' + t.title + who(t) + (t.notes ? '. ' + t.notes : '')); });
+    raidSplit(state, pid).open.filter(function (r) { return raidBand(raidScore(r)) === 'high'; })
+      .forEach(function (r) { attention.push(labelOf(RAID_KIND, r.kind) + ': ' + r.title + (r.response ? '. Plan: ' + r.response : '')); });
+
+    var nm = nextMilestone(state, pid);
+    var summary = progressLine(state, pid);
+    if (nm) summary += ' Next milestone: ' + nm.name + (nm.due ? ' on ' + fmtDate(nm.due) : '') + '.';
+    return { rag: sug.rag, reasons: sug.reasons, since: since, summary: summary.trim(), done: bullets(done, 8), next: bullets(next, 8), attention: bullets(attention, 8) };
+  }
+
+  function updateText(state, u) {
+    var p = findById(state.projects, u.projectId);
+    var out = ['STATUS UPDATE: ' + (p ? p.name : 'Project') + ' (' + u.date + ')', 'Status: ' + labelOf(RAG, u.rag)];
+    if (u.summary) out.push('', u.summary);
+    if (u.done) out.push('', 'Done:', u.done);
+    if (u.next) out.push('', 'Coming up:', u.next);
+    if (u.attention) out.push('', 'Needs attention:', u.attention);
+    return out.join('\n');
+  }
+
+  function planText(state, pid) {
+    var p = findById(state.projects, pid);
+    if (!p) return '';
+    var out = ['PROJECT: ' + p.name, 'Status: ' + labelOf(P_STATUS, p.status)];
+    if (p.goal) out.push('Goal: ' + p.goal);
+    if (p.owner) out.push('Owner: ' + p.owner);
+    if (p.sponsor) out.push('Sponsor: ' + p.sponsor);
+    if (p.start || p.end) out.push('Dates: ' + (p.start ? fmtDate(p.start) : '?') + ' to ' + (p.end ? fmtDate(p.end) : '?'));
+    out.push('Progress: ' + progressLine(state, pid));
+    var ms = milestonesFor(state, pid);
+    out.push('', 'MILESTONES' + (ms.length ? '' : ': none yet'));
+    ms.forEach(function (m) {
+      var mp = milestoneProgress(state, m);
+      out.push('- ' + m.name + ' (' + (m.doneOn ? 'done ' + fmtDate(m.doneOn) : (m.due ? 'due ' + fmtDate(m.due) : 'no date')) + (mp.total ? ', ' + mp.done + '/' + mp.total + ' tasks' : '') + ')');
+    });
+    var cols = boardColumns(state, pid);
+    T_STATUS.forEach(function (s) {
+      if (!cols[s[0]].length) return;
+      out.push('', s[1].toUpperCase());
+      cols[s[0]].forEach(function (t) { out.push('- ' + t.title + who(t) + (t.due && t.status !== 'done' ? ', due ' + fmtDate(t.due) : '')); });
+    });
+    var rs = raidSplit(state, pid).open;
+    if (rs.length) {
+      out.push('', 'OPEN RISKS AND ISSUES');
+      rs.forEach(function (r) { out.push('- ' + labelOf(RAID_KIND, r.kind) + ' (' + raidBand(raidScore(r)) + '): ' + r.title + (r.response ? '. ' + r.response : '')); });
+    }
+    return out.join('\n');
+  }
+
+  // ---------- example data: one story that runs through all eight stages ----------
   function exampleState() {
     var t = today();
     var dash = blankBrief();
@@ -708,6 +1137,38 @@
         { itemId: 'ex-es', decision: 'Wait on the Spanish translation until next quarter', why: 'Few customers asked for it, and it needs about 12 days of work.', considered: 'Doing it now and dropping the search bar', change: 'If a large customer needs it to sign', owner: 'Sam', decidedOn: addDays(t, -10), undo: 'easy', review: addDays(t, 80), status: 'active' },
         { itemId: '', decision: 'Keep the existing login system', why: 'Changing it later would mean moving every account, and it already does what we need.', considered: 'Switching to a single sign-on provider', change: 'If it cannot handle the sign-ups we expect', owner: '', decidedOn: addDays(t, -60), undo: 'hard', review: addDays(t, 120), status: 'active' },
         { itemId: 'ex-dash', decision: 'Build the dashboard in-house', why: 'We assumed it would be cheaper than buying one.', considered: '', change: '', owner: '', decidedOn: addDays(t, -90), undo: 'costly', review: '', status: 'replaced' }
+      ],
+      projects: [
+        { id: 'ex-p1', itemId: 'ex-dash', name: 'Weekly summary email for account managers', goal: 'Account managers start every call with the key numbers already in front of them', owner: 'Priya', sponsor: 'Ada', start: addDays(t, -21), end: addDays(t, 35), status: 'active' }
+      ],
+      milestones: [
+        { id: 'ex-m1', projectId: 'ex-p1', name: 'Design agreed', due: addDays(t, -7), doneOn: addDays(t, -8) },
+        { id: 'ex-m2', projectId: 'ex-p1', name: 'Pilot with five account managers', due: addDays(t, 10), doneOn: '' },
+        { id: 'ex-m3', projectId: 'ex-p1', name: 'Roll out to everyone', due: addDays(t, 35), doneOn: '' }
+      ],
+      tasks: [
+        { id: 'ex-t1', projectId: 'ex-p1', milestoneId: 'ex-m1', title: 'Draft the email layout', owner: 'Priya', due: addDays(t, -10), status: 'done', doneOn: addDays(t, -9) },
+        { id: 'ex-t2', projectId: 'ex-p1', milestoneId: 'ex-m1', title: 'Agree which numbers go in it', owner: 'Sam', due: addDays(t, -9), status: 'done', doneOn: addDays(t, -8) },
+        { id: 'ex-t3', projectId: 'ex-p1', milestoneId: 'ex-m2', title: 'Pull a week of data from the warehouse', owner: 'Sam', due: addDays(t, 2), status: 'doing' },
+        { id: 'ex-t4', projectId: 'ex-p1', milestoneId: 'ex-m2', title: 'Build the email template', owner: 'Priya', due: addDays(t, 4), status: 'doing' },
+        { id: 'ex-t5', projectId: 'ex-p1', milestoneId: 'ex-m2', title: 'Get sign-off on sharing the data', owner: 'Priya', due: addDays(t, -3), status: 'blocked', notes: 'Waiting on the data owner to reply.' },
+        { id: 'ex-t6', projectId: 'ex-p1', milestoneId: 'ex-m2', title: 'Pick the five pilot account managers', owner: 'Ada', due: addDays(t, 5), status: 'todo' },
+        { id: 'ex-t7', projectId: 'ex-p1', milestoneId: 'ex-m3', title: 'Set up the weekly send', owner: 'Sam', due: addDays(t, 12), status: 'todo' },
+        { id: 'ex-t8', projectId: 'ex-p1', milestoneId: 'ex-m3', title: 'Write a short how-to for account managers', owner: '', due: addDays(t, 20), status: 'todo' },
+        { id: 'ex-t9', projectId: 'ex-p1', milestoneId: 'ex-m3', title: 'Ask for feedback after two weeks', owner: 'Priya', due: addDays(t, 28), status: 'todo' },
+        { id: 'ex-t11', projectId: 'ex-p1', milestoneId: 'ex-m2', title: 'Book time with the platform team', owner: 'Sam', due: addDays(t, 0), status: 'done', doneOn: addDays(t, -1) },
+        { id: 'ex-t10', projectId: 'ex-p1', milestoneId: 'ex-m3', title: 'Measure how many people open it', owner: 'Priya', due: addDays(t, 32), status: 'todo' }
+      ],
+      raid: [
+        { id: 'ex-r1', projectId: 'ex-p1', kind: 'risk', title: 'The data owner may not approve sharing the numbers', likelihood: 'medium', impact: 'high', owner: 'Priya', due: addDays(t, 3), response: 'Ask in one email. If there is no answer by Friday, ask Ada to escalate.', status: 'mitigating' },
+        { id: 'ex-r2', projectId: 'ex-p1', kind: 'dependency', title: 'Engineering has to expose the data feed', likelihood: 'high', impact: 'high', owner: 'Sam', due: addDays(t, 5), response: 'Booked half a day with the platform team.', status: 'open' },
+        { id: 'ex-r3', projectId: 'ex-p1', kind: 'issue', title: 'Warehouse data arrives a day late on Mondays', likelihood: 'high', impact: 'medium', owner: 'Sam', due: '', response: 'Send the email on Tuesdays instead.', status: 'open' },
+        { id: 'ex-r4', projectId: 'ex-p1', kind: 'risk', title: 'Account managers ignore the email after the first week', likelihood: 'medium', impact: 'medium', owner: 'Ada', due: addDays(t, 30), response: 'Track opens and ask for feedback at two weeks.', status: 'open' },
+        { id: 'ex-r5', projectId: 'ex-p1', kind: 'risk', title: 'The template tool licence runs out mid-project', likelihood: 'low', impact: 'low', owner: 'Sam', due: '', response: 'Renewed for a year.', status: 'closed', closedOn: addDays(t, -12) }
+      ],
+      updates: [
+        { id: 'ex-u1', projectId: 'ex-p1', date: addDays(t, -8), rag: 'green', summary: 'Design agreed a day ahead of plan.', done: '- Email layout drafted\n- Numbers agreed with the account managers', next: '- Pull a week of data\n- Build the template', attention: '' },
+        { id: 'ex-u2', projectId: 'ex-p1', date: addDays(t, -2), rag: 'amber', summary: 'Building has started, but sign-off on sharing the data is taking longer than planned.', done: '', next: '- Pull a week of data\n- Build the template', attention: '- Sign-off on sharing the data is overdue. Priya is chasing the data owner.' }
       ]
     });
   }
@@ -717,6 +1178,7 @@
     EVIDENCE: EVIDENCE, REACH: REACH, PAIN: PAIN, TIMING: TIMING, VALUES: VALUES, STEP: STEP,
     IMPACT: IMPACT, SURE: SURE, A_STATUS: A_STATUS, BAND_LABEL: BAND_LABEL, MAP_ROWS: MAP_ROWS, MAP_COLS: MAP_COLS, IMPACT_N: IMPACT_N, UNSURE_N: UNSURE_N,
     UNDO: UNDO, D_STATUS: D_STATUS, D_STATUS_SHORT: D_STATUS_SHORT,
+    P_STATUS: P_STATUS, T_STATUS: T_STATUS, RAID_KIND: RAID_KIND, LEVEL: LEVEL, R_STATUS: R_STATUS, RAG: RAG,
     plural: plural, labelOf: labelOf, validIn: validIn, fmtNum: fmtNum, findById: findById,
     setToday: setToday, today: today, parseISO: parseISO, addDays: addDays, addMonths: addMonths, fmtDate: fmtDate, daysFromToday: daysFromToday,
     blankBrief: blankBrief, cleanBrief: cleanBrief, cleanState: cleanState, emptyState: emptyState, migrateLegacy: migrateLegacy,
@@ -726,6 +1188,14 @@
     risk: risk, band: band, isActiveAssumption: isActiveAssumption, activeAssumptions: activeAssumptions, checkedAssumptions: checkedAssumptions,
     assumptionSummary: assumptionSummary, assumptionDue: assumptionDue, assumptionsText: assumptionsText, whyFromAssumptions: whyFromAssumptions, inFilter: inFilter,
     isDue: isDue, decisionGroups: decisionGroups, reviewInfo: reviewInfo, decisionSummary: decisionSummary, decisionText: decisionText, allDecisionsText: allDecisionsText,
-    journeyText: journeyText, exampleState: exampleState
+    journeyText: journeyText, exampleState: exampleState,
+    makeRecord: makeRecord, updateRecord: updateRecord, removeProject: removeProject, removeMilestone: removeMilestone, projectsFor: projectsFor, newProjectFields: newProjectFields, madeTheCut: madeTheCut, readyToStart: readyToStart,
+    dueInfo: dueInfo, isLateTask: isLateTask, isLateMilestone: isLateMilestone,
+    milestonesFor: milestonesFor, tasksFor: tasksFor, raidFor: raidFor, updatesFor: updatesFor, latestUpdate: latestUpdate,
+    setTaskStatus: setTaskStatus, setMilestoneDone: setMilestoneDone, projectProgress: projectProgress, milestoneProgress: milestoneProgress,
+    nextMilestone: nextMilestone, progressLine: progressLine, boardColumns: boardColumns, taskOwners: taskOwners,
+    raidScore: raidScore, raidBand: raidBand, isOpenRaid: isOpenRaid, raidSplit: raidSplit, raidSummary: raidSummary,
+    raidFromAssumption: raidFromAssumption, untrackedAssumptions: untrackedAssumptions,
+    suggestRag: suggestRag, statusDraft: statusDraft, updateText: updateText, planText: planText
   };
 }));

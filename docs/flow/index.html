@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Decision Flow | Program Ops Toolkit</title>
-<meta name="description" content="Take a request from first ask to recorded decision in one place: brief it, size it against your capacity, check the risky assumptions, and log the decision.">
+<meta name="description" content="Take a request from first ask to finished project in one place: brief it, size it against your capacity, check the risky assumptions, log the decision, then plan, track and report on the delivery.">
 <link rel="stylesheet" href="../assets/base.css">
 <link rel="stylesheet" href="flow.css">
 </head>
@@ -12,19 +12,33 @@
 <main>
   <p class="back"><a href="../">&larr; Program Ops Toolkit</a></p>
   <h1>Decision Flow</h1>
-  <p class="lede">From a stakeholder&rsquo;s request to a recorded decision, in one place. Each stage builds on the last, and your work stays in this browser.</p>
+  <p class="lede">From a stakeholder&rsquo;s request to a finished project, in one place. Decide what to do, then plan it, track it and report on it. Each stage builds on the last, and your work stays in this browser.</p>
 
-  <nav class="stepper" aria-label="The four stages">
-    <ol>
+  <nav class="stepper" aria-label="Stages">
+    <p class="group-label" id="grp-decide">Decide</p>
+    <ol aria-labelledby="grp-decide">
       <li><a href="#brief" data-stage="brief"><span class="n" aria-hidden="true">1</span><span class="t">Request Brief</span><span class="count" id="count-brief"></span></a></li>
       <li><a href="#cut" data-stage="cut"><span class="n" aria-hidden="true">2</span><span class="t">The Cut Line</span><span class="count" id="count-cut"></span></a></li>
       <li><a href="#assumptions" data-stage="assumptions"><span class="n" aria-hidden="true">3</span><span class="t">Assumption Board</span><span class="count" id="count-assumptions"></span></a></li>
       <li><a href="#decisions" data-stage="decisions"><span class="n" aria-hidden="true">4</span><span class="t">Decision Log</span><span class="count" id="count-decisions"></span></a></li>
     </ol>
+    <p class="group-label" id="grp-deliver">Deliver</p>
+    <ol aria-labelledby="grp-deliver">
+      <li><a href="#plan" data-stage="plan"><span class="n" aria-hidden="true">5</span><span class="t">Project Plan</span><span class="count" id="count-plan"></span></a></li>
+      <li><a href="#track" data-stage="track"><span class="n" aria-hidden="true">6</span><span class="t">Task Board</span><span class="count" id="count-track"></span></a></li>
+      <li><a href="#risks" data-stage="risks"><span class="n" aria-hidden="true">7</span><span class="t">Risks &amp; Issues</span><span class="count" id="count-risks"></span></a></li>
+      <li><a href="#status" data-stage="status"><span class="n" aria-hidden="true">8</span><span class="t">Status Report</span><span class="count" id="count-status"></span></a></li>
+    </ol>
   </nav>
 
+  <div id="projbar" class="projbar" hidden>
+    <label for="proj">Project</label>
+    <select id="proj"></select>
+    <button type="button" id="newProject" class="btn-quiet">New project</button>
+  </div>
+
   <div id="exampleBanner" class="banner" role="status" hidden>
-    <p><strong>You are looking at example data.</strong> One idea, the call-prep view for account managers, runs through all four stages so you can see how they connect. Clear it when you are ready to start your own.</p>
+    <p><strong>You are looking at example data.</strong> One idea, the call-prep view for account managers, runs through all eight stages so you can see how they connect. Clear it when you are ready to start your own.</p>
     <div class="row">
       <button type="button" id="clearExample" class="btn-quiet">Clear the example and start my own</button>
       <button type="button" id="keepExample" class="btn-quiet">Keep exploring</button>
@@ -316,15 +330,217 @@
     </section>
 
     <section class="panel next" aria-labelledby="dNextTitle">
-      <h3 id="dNextTitle">That is the whole flow</h3>
-      <p>Next request on your desk? Start again with a Request Brief.</p>
-      <p><button type="button" class="btn" id="startNew">Start a new Request Brief &rarr;</button></p>
+      <h3 id="dNextTitle">Decided to go ahead?</h3>
+      <p>Turn it into a project: plan it, track the work, and report on it. Or start again with the next request on your desk.</p>
+      <p class="row-actions"><button type="button" class="btn" id="toPlan">Plan the project &rarr;</button> <button type="button" class="btn-quiet" id="startNew">Start a new Request Brief</button></p>
     </section>
+  </section>
+
+  <!-- ============ 5. PROJECT PLAN ============ -->
+  <section id="stage-plan" class="stage" aria-labelledby="h-plan" hidden>
+    <h2 id="h-plan" tabindex="-1">Project Plan</h2>
+    <p class="stage-lede">Turn a request that made the cut into a project: who owns it, when it should finish, and the milestones that tell you whether it is on track.</p>
+    <details class="more">
+      <summary>How it works</summary>
+      <ol>
+        <li><strong>Start from a request.</strong> The ones that made the cut are offered first, and the name, goal and sponsor come across from the brief.</li>
+        <li><strong>Add milestones.</strong> A milestone is a point you can say yes or no to, like &ldquo;pilot started&rdquo;. Three to six is plenty.</li>
+        <li><strong>Move on to Tasks.</strong> Tasks hang off milestones, and a milestone&rsquo;s progress is just its tasks that are done.</li>
+      </ol>
+      <p>You can also start a project that did not come from a request. Leave &ldquo;Which request is it for?&rdquo; empty.</p>
+    </details>
+
+    <section id="planStart" class="panel" aria-labelledby="readyTitle" hidden>
+      <h3 id="readyTitle">Ready to start</h3>
+      <p class="hint" style="margin-top:0">These made the cut on the Cut Line and do not have a project yet.</p>
+      <ul id="readyList" class="intake"></ul>
+    </section>
+
+    <section id="projectFormPanel" class="panel" aria-labelledby="pr-formHeading" hidden>
+      <h3 id="pr-formHeading">New project</h3>
+      <form id="projectForm" novalidate>
+        <div class="form-grid">
+          <div class="span2"><label for="pr-name">Project name</label><input id="pr-name" type="text" maxlength="120" autocomplete="off" placeholder="e.g. Weekly summary email for account managers"></div>
+          <div class="span2"><label for="pr-item">Which request is it for? <span class="opt">(optional)</span></label><select id="pr-item"></select></div>
+          <div class="span2"><label for="pr-goal">What should be true when it is done? <span class="opt">(optional)</span></label><textarea id="pr-goal" rows="2" maxlength="300" placeholder="e.g. Account managers start every call with the key numbers in front of them"></textarea></div>
+          <div><label for="pr-owner">Who runs it? <span class="opt">(optional)</span></label><input id="pr-owner" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Priya"></div>
+          <div><label for="pr-sponsor">Who asked for it? <span class="opt">(optional)</span></label><input id="pr-sponsor" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Ada"></div>
+          <div><label for="pr-start">Starts <span class="opt">(optional)</span></label><input id="pr-start" type="date"></div>
+          <div><label for="pr-end">Target finish <span class="opt">(optional)</span></label><input id="pr-end" type="date"></div>
+          <div class="span2"><label for="pr-status">Where is it now?</label><select id="pr-status"></select></div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn" id="pr-submit">Create project</button>
+          <button type="button" class="btn-quiet" id="pr-cancel" hidden>Cancel</button>
+          <span id="pr-msg" class="msg" role="alert"></span>
+        </div>
+      </form>
+    </section>
+
+    <div id="planBody" hidden>
+      <section id="projectCard" class="panel proj-card" aria-label="Project summary"></section>
+
+      <section class="panel" aria-labelledby="msTitle">
+        <h3 id="msTitle">Milestones</h3>
+        <div id="timeline" class="timeline" aria-hidden="true"></div>
+        <form id="milestoneForm" novalidate>
+          <div class="form-grid">
+            <div><label for="ms-name">Milestone</label><input id="ms-name" type="text" maxlength="100" autocomplete="off" placeholder="e.g. Pilot with five account managers"></div>
+            <div><label for="ms-due">Due <span class="opt">(optional)</span></label><input id="ms-due" type="date"></div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn" id="ms-submit">Add milestone</button>
+            <button type="button" class="btn-quiet" id="ms-cancel" hidden>Cancel</button>
+            <span id="ms-msg" class="msg" role="alert"></span>
+          </div>
+        </form>
+        <ol id="msList" class="list ms-list"></ol>
+      </section>
+
+      <section id="planContext" class="panel" aria-labelledby="ctxTitle" hidden>
+        <h3 id="ctxTitle">Behind this project</h3>
+        <div id="ctxBody"></div>
+      </section>
+
+      <div class="toolbar">
+        <button type="button" id="copyPlan" class="btn-quiet">Copy the plan as text</button>
+        <span id="planStatus" class="msg" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. TASK BOARD ============ -->
+  <section id="stage-track" class="stage" aria-labelledby="h-track" hidden>
+    <h2 id="h-track" tabindex="-1">Task Board</h2>
+    <p class="stage-lede">Keep the work visible: what is to do, in progress, blocked and done. Overdue and blocked tasks rise to the top of their column.</p>
+    <p id="trackEmpty" class="empty" hidden>No project yet. <a href="#plan">Start one in Project Plan</a> and its tasks will appear here.</p>
+    <div id="trackBody" hidden>
+      <p id="tk-summary" class="summary" role="status" aria-live="polite"></p>
+      <section class="panel" aria-labelledby="tk-formHeading">
+        <h3 id="tk-formHeading">Add a task</h3>
+        <form id="taskForm" novalidate>
+          <div class="form-grid">
+            <div class="span2"><label for="tk-title">Task</label><input id="tk-title" type="text" maxlength="140" autocomplete="off" placeholder="e.g. Build the email template"></div>
+            <div><label for="tk-owner">Owner <span class="opt">(optional)</span></label><input id="tk-owner" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Priya"></div>
+            <div><label for="tk-due">Due <span class="opt">(optional)</span></label><input id="tk-due" type="date"></div>
+            <div><label for="tk-milestone">Milestone <span class="opt">(optional)</span></label><select id="tk-milestone"></select></div>
+            <div><label for="tk-status">Status</label><select id="tk-status"></select></div>
+            <div class="span2"><label for="tk-notes">Notes <span class="opt">(optional, for example what a blocked task is waiting on)</span></label><input id="tk-notes" type="text" maxlength="300" autocomplete="off"></div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn" id="tk-submit">Add task</button>
+            <button type="button" class="btn-quiet" id="tk-cancel" hidden>Cancel</button>
+            <span id="tk-msg" class="msg" role="alert"></span>
+          </div>
+        </form>
+      </section>
+      <div class="filters" id="tk-filters">
+        <div class="filter"><label for="tk-fowner">Show owner</label><select id="tk-fowner"></select></div>
+        <div class="filter"><label for="tk-fmilestone">Show milestone</label><select id="tk-fmilestone"></select></div>
+      </div>
+      <div id="board" class="board"></div>
+      <div class="toolbar">
+        <button type="button" id="copyTasks" class="btn-quiet">Copy the plan as text</button>
+        <span id="tkStatus" class="msg" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. RISKS AND ISSUES ============ -->
+  <section id="stage-risks" class="stage" aria-labelledby="h-risks" hidden>
+    <h2 id="h-risks" tabindex="-1">Risks &amp; Issues</h2>
+    <p class="stage-lede">Write down what could go wrong, what already has, and what you are waiting on, with a plan for each. The worst ones sit at the top.</p>
+    <details class="more">
+      <summary>Risk, issue or dependency?</summary>
+      <p><strong>A risk</strong> might happen. Rate how likely it is and how bad it would be.</p>
+      <p><strong>An issue</strong> is happening now. Only how much it matters is left to rate.</p>
+      <p><strong>A dependency</strong> is something you need from someone else before you can finish.</p>
+      <p>Priority is likelihood times impact. High priority means a score of 6 or more out of 9, the same scale the Assumption Board uses.</p>
+    </details>
+    <p id="riskEmpty" class="empty" hidden>No project yet. <a href="#plan">Start one in Project Plan</a> first.</p>
+    <div id="riskBody" hidden>
+      <p id="rk-summary" class="summary" role="status" aria-live="polite"></p>
+      <section id="carryOver" class="panel" aria-labelledby="carryTitle" hidden>
+        <h3 id="carryTitle">From the Assumption Board</h3>
+        <p class="hint" style="margin-top:0">These assumptions behind the request are still unchecked. An unchecked assumption is a risk to the project.</p>
+        <ul id="carryList" class="intake"></ul>
+      </section>
+      <section class="panel" aria-labelledby="rk-formHeading">
+        <h3 id="rk-formHeading">Log something</h3>
+        <form id="raidForm" novalidate>
+          <div class="form-grid">
+            <div><label for="rk-kind">What is it?</label><select id="rk-kind"></select></div>
+            <div><label for="rk-owner">Who is on it? <span class="opt">(optional)</span></label><input id="rk-owner" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Sam"></div>
+            <div class="span2"><label for="rk-title">What is it?</label><input id="rk-title" type="text" maxlength="140" autocomplete="off" placeholder="e.g. The data owner may not approve sharing the numbers"></div>
+            <div id="rk-likeWrap"><label for="rk-likelihood">How likely is it?</label><select id="rk-likelihood"></select></div>
+            <div><label for="rk-impact" id="rk-impactLabel">How bad would it be?</label><select id="rk-impact"></select></div>
+            <div class="span2"><label for="rk-response">What will you do about it? <span class="opt">(optional)</span></label><textarea id="rk-response" rows="2" maxlength="300" placeholder="e.g. Ask in one email. If there is no answer by Friday, escalate."></textarea></div>
+            <div><label for="rk-due">Handle by <span class="opt">(optional)</span></label><input id="rk-due" type="date"></div>
+            <div><label for="rk-status">Where is it now?</label><select id="rk-status"></select></div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn" id="rk-submit">Add to the log</button>
+            <button type="button" class="btn-quiet" id="rk-cancel" hidden>Cancel</button>
+            <span id="rk-msg" class="msg" role="alert"></span>
+          </div>
+        </form>
+      </section>
+      <div class="filters">
+        <div class="filter"><label for="rk-filter">Show</label><select id="rk-filter"></select></div>
+      </div>
+      <ol id="rkList" class="list"></ol>
+      <details id="rkClosedWrap" class="more" hidden>
+        <summary id="rkClosedTitle">Closed</summary>
+        <ol id="rkClosedList" class="list"></ol>
+      </details>
+      <div class="toolbar">
+        <button type="button" id="copyRaid" class="btn-quiet">Copy open items as text</button>
+        <span id="rkStatus" class="msg" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. STATUS REPORT ============ -->
+  <section id="stage-status" class="stage" aria-labelledby="h-status" hidden>
+    <h2 id="h-status" tabindex="-1">Status Report</h2>
+    <p class="stage-lede">A first draft of your update, written from what you have recorded. Edit it, save it, and paste it wherever you report.</p>
+    <p id="statusEmpty" class="empty" hidden>No project yet. <a href="#plan">Start one in Project Plan</a> first.</p>
+    <div id="statusBody" hidden>
+      <section class="panel suggest-rag" aria-labelledby="sgTitle">
+        <h3 id="sgTitle">How it looks right now</h3>
+        <p id="sgLine" class="sg-line"></p>
+        <ul id="sgReasons" class="plain-list"></ul>
+      </section>
+      <section class="panel" aria-labelledby="st-formHeading">
+        <h3 id="st-formHeading">This week&rsquo;s update</h3>
+        <form id="statusForm" novalidate>
+          <div class="form-grid">
+            <div><label for="st-date">Date</label><input id="st-date" type="date"></div>
+            <div><label for="st-rag">Overall</label><select id="st-rag"></select></div>
+            <div class="span2"><label for="st-summary">In a sentence or two</label><textarea id="st-summary" rows="2" maxlength="400"></textarea></div>
+            <div class="span2"><label for="st-done">Done since the last update</label><textarea id="st-done" rows="4" maxlength="800"></textarea></div>
+            <div class="span2"><label for="st-next">Coming up</label><textarea id="st-next" rows="4" maxlength="800"></textarea></div>
+            <div class="span2"><label for="st-attention">Needs attention <span class="opt">(what you need from other people)</span></label><textarea id="st-attention" rows="4" maxlength="800"></textarea></div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn" id="st-submit">Save this update</button>
+            <button type="button" class="btn-quiet" id="st-copy">Copy as text</button>
+            <button type="button" class="btn-quiet" id="st-refresh">Redraft from my data</button>
+            <span id="st-msg" class="msg" role="alert"></span>
+          </div>
+        </form>
+      </section>
+      <section aria-labelledby="stHistTitle">
+        <h3 id="stHistTitle">Past updates</h3>
+        <p id="stTrend" class="trend" role="img"></p>
+        <ol id="stHistory" class="list"></ol>
+      </section>
+    </div>
   </section>
 
   <details class="more data" id="dataPanel">
     <summary>Your data</summary>
-    <p>Everything is saved in this browser only. Nothing is sent anywhere. Because it lives in one browser, export a copy now and then, or to move your work to another computer.</p>
+    <p>Everything, from requests to status updates, is saved in this browser only. Nothing is sent anywhere. Because it lives in one browser, export a copy now and then, or to move your work to another computer.</p>
     <div class="toolbar">
       <button type="button" id="exportData" class="btn-quiet">Export as a file</button>
       <button type="button" id="importData" class="btn-quiet">Import from a file</button>
@@ -336,12 +552,13 @@
   </details>
 
   <footer>
-    Part of the <a href="../">Program Ops Toolkit</a>. Each stage is explained in its own write-up: <a href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/docs/request-to-problem">Request Brief</a>, <a href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/docs/the-cut-line">The Cut Line</a>, <a href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/docs/assumption-board">Assumption Board</a>, <a href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/docs/decision-log">Decision Log</a>.
+    Part of the <a href="../">Program Ops Toolkit</a>. The first four stages are explained in their own write-ups: <a href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/docs/request-to-problem">Request Brief</a>, <a href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/docs/the-cut-line">The Cut Line</a>, <a href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/docs/assumption-board">Assumption Board</a>, <a href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/docs/decision-log">Decision Log</a>. The delivery stages are described in the <a href="https://github.com/mc1r-variant/program-ops-toolkit/tree/main/docs/flow">Decision Flow write-up</a>.
   </footer>
   <noscript><p class="msg">This tool needs JavaScript to run.</p></noscript>
 </main>
 <script src="../assets/toolkit.js"></script>
 <script src="logic.js"></script>
+<script src="delivery.js"></script>
 <script src="flow.js"></script>
 </body>
 </html>
