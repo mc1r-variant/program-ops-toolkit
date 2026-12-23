@@ -1,5 +1,5 @@
 // Run with: node --test
-// Covers the delivery side of Decision Flow: projects, milestones, tasks, risks and issues, status updates.
+// Covers the delivery side of From Intake to Delivery: projects, milestones, tasks, risks and issues, status updates.
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');

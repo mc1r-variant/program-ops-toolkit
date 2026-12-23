@@ -1,5 +1,5 @@
 /*
- * Decision Flow: pure logic. No DOM, no storage.
+ * From Intake to Delivery: pure logic. No DOM, no storage.
  * Loads in the browser as window.FlowLogic and in Node via require().
  *
  * One state object holds everything the four stages share:
@@ -124,7 +124,7 @@
     return d.toLocaleDateString('en-US', o);
   }
 
-  // ---------- cleaning (used on load, import and migration) ----------
+  // ---------- cleaning (used on load and import) ----------
   function takeId(raw, prefix, used) {
     var id = raw && typeof raw.id === 'string' && /^[A-Za-z0-9_-]{3,48}$/.test(raw.id) && !used[raw.id] ? raw.id : uid(prefix);
     while (used[id]) id = uid(prefix);
@@ -241,28 +241,6 @@
       if (d) out.decisions.push(d);
     });
     cleanDelivery(raw, out, used, itemIds);
-    return out;
-  }
-
-  // ---------- migration from the four standalone tools ----------
-  // legacy = { brief, cut, assumptions, decisions }, each an already-parsed object or null.
-  function migrateLegacy(legacy) {
-    if (!legacy) return null;
-    var raw = emptyState();
-    var cut = legacy.cut && typeof legacy.cut === 'object' ? legacy.cut : null;
-    if (cut) {
-      var cap = parseFloat(cut.capacity);
-      if (cap >= 0 && isFinite(cap)) raw.capacity = cap;
-      raw.cutMode = cut.mode === 'manual' ? 'manual' : 'auto';
-      (Array.isArray(cut.items) ? cut.items : []).forEach(function (r, i) {
-        if (r && typeof r === 'object') raw.items.push({ name: r.name, cut: { value: r.value, days: r.days }, inPlay: true, order: i });
-      });
-    }
-    if (legacy.brief && typeof legacy.brief === 'object') raw.items.push({ name: '', brief: legacy.brief, inPlay: false });
-    if (legacy.assumptions && Array.isArray(legacy.assumptions.items)) raw.assumptions = legacy.assumptions.items;
-    if (legacy.decisions && Array.isArray(legacy.decisions.items)) raw.decisions = legacy.decisions.items;
-    var out = cleanState(raw);
-    if (!out.items.length && !out.assumptions.length && !out.decisions.length) return null;
     return out;
   }
 
@@ -1181,7 +1159,7 @@
     P_STATUS: P_STATUS, T_STATUS: T_STATUS, RAID_KIND: RAID_KIND, LEVEL: LEVEL, R_STATUS: R_STATUS, RAG: RAG,
     plural: plural, labelOf: labelOf, validIn: validIn, fmtNum: fmtNum, findById: findById,
     setToday: setToday, today: today, parseISO: parseISO, addDays: addDays, addMonths: addMonths, fmtDate: fmtDate, daysFromToday: daysFromToday,
-    blankBrief: blankBrief, cleanBrief: cleanBrief, cleanState: cleanState, emptyState: emptyState, migrateLegacy: migrateLegacy,
+    blankBrief: blankBrief, cleanBrief: cleanBrief, cleanState: cleanState, emptyState: emptyState,
     newItem: newItem, itemName: itemName, assumptionsFor: assumptionsFor, decisionsFor: decisionsFor, removeItem: removeItem,
     analyzeBrief: analyzeBrief, briefRows: briefRows, briefText: briefText, replyText: replyText,
     orderedPlay: orderedPlay, computeCut: computeCut, cutSummary: cutSummary, cutText: cutText, putOnList: putOnList, moveInPlay: moveInPlay,

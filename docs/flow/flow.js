@@ -1,4 +1,4 @@
-/* Decision Flow: the app. Pure logic lives in logic.js; shared helpers in ../assets/toolkit.js. */
+/* From Intake to Delivery: the app. Pure logic lives in logic.js; shared helpers in ../assets/toolkit.js. */
 (function () {
   'use strict';
 
@@ -31,28 +31,11 @@
   // ---------- storage ----------
   function save() { T.storage.set(KEY, JSON.stringify(state)); }
 
-  function readLegacy() {
-    function parse(k) {
-      var r = T.storage.get(k);
-      if (r === null) return null;
-      try { return JSON.parse(r); } catch (e) { return null; }
-    }
-    var legacy = {
-      brief: parse('request-brief') || parse('request-to-problem'),
-      cut: parse('the-cut-line'),
-      assumptions: parse('assumption-board'),
-      decisions: parse('decision-log')
-    };
-    return (legacy.brief || legacy.cut || legacy.assumptions || legacy.decisions) ? legacy : null;
-  }
-
   function load() {
     var raw = T.storage.get(KEY);
     if (raw !== null) {
       try { state = L.cleanState(JSON.parse(raw)); return; } catch (e) { /* fall through */ }
     }
-    var migrated = L.migrateLegacy(readLegacy());
-    if (migrated) { state = migrated; save(); return; }
     state = L.exampleState(); // shown, but not saved until the person changes something
   }
 
@@ -157,7 +140,7 @@
   }
 
   function renderShell() {
-    document.title = TITLES[stage] + ' | Decision Flow';
+    document.title = TITLES[stage] + ' | From Intake to Delivery';
     document.querySelectorAll('.stepper a').forEach(function (a) {
       if (a.getAttribute('data-stage') === stage) a.setAttribute('aria-current', 'step');
       else a.removeAttribute('aria-current');
@@ -1197,7 +1180,7 @@
       var raw;
       try { raw = JSON.parse(String(reader.result)); } catch (e) { raw = null; }
       var looksRight = raw && typeof raw === 'object' && (Array.isArray(raw.items) || Array.isArray(raw.assumptions) || Array.isArray(raw.decisions) || Array.isArray(raw.projects));
-      if (!looksRight) { T.say($('dataStatus'), 'That file does not look like a Decision Flow export.', false); return; }
+      if (!looksRight) { T.say($('dataStatus'), 'That file does not look like an export from this tool.', false); return; }
       var next = L.cleanState(raw);
       next.example = false;
       if (hasData() && !window.confirm('Replace what is here with the contents of this file?')) return;
