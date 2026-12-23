@@ -1,5 +1,5 @@
 /*
- * Decision Flow: the delivery stages (Project Plan, Task Board, Risks & Issues, Status Report).
+ * From Intake to Delivery: the delivery stages (Project Plan, Task Board, Risks & Issues, Status Report).
  * flow.js hands this file its helpers and a way to reach the shared state. The rules live in logic.js.
  */
 (function () {

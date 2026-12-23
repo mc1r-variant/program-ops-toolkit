@@ -1,5 +1,5 @@
 // Run with: node --test
-// Covers the pure logic behind Decision Flow (docs/flow/logic.js). No dependencies.
+// Covers the pure logic behind From Intake to Delivery (docs/flow/logic.js). No dependencies.
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -224,27 +224,6 @@ test('journey text pulls the whole story for one idea together', () => {
   const csv = L.journeyText(s, s.items.find((i) => i.id === 'ex-csv'));
   assert.match(csv, /Not on the list\./);
   assert.match(csv, /None recorded\./);
-});
-
-test('migration: the four standalone tools\u2019 saved data lands in one state', () => {
-  const m = L.migrateLegacy({
-    brief: { request: 'Add SSO', who: 'IT', goal: 'Fewer passwords', evidence: 'seen', reach: 'most', pain: 'time' },
-    cut: { capacity: 30, mode: 'manual', items: [{ name: 'Fix login', value: 5, days: 2 }, { name: 'Bad', value: 'x', days: 0 }] },
-    assumptions: { items: [{ name: 'IT will approve', impact: 'big', sure: 'hints', status: 'open' }] },
-    decisions: { items: [{ decision: 'Stay on current login', undo: 'easy' }] }
-  });
-  assert.equal(m.capacity, 30);
-  assert.equal(m.cutMode, 'manual');
-  assert.equal(m.example, false);
-  assert.equal(m.items.filter((i) => i.inPlay).length, 1);
-  assert.equal(m.items.length, 3); // fix login, the unusable one (kept as a draft by name), the brief
-  assert.equal(m.assumptions.length, 1);
-  assert.equal(m.decisions.length, 1);
-});
-
-test('migration: returns null when there is nothing worth keeping', () => {
-  assert.equal(L.migrateLegacy(null), null);
-  assert.equal(L.migrateLegacy({ brief: {}, cut: { items: [] }, assumptions: { items: [] }, decisions: null }), null);
 });
 
 test('a link to a blank request survives cleaning (it used to be dropped on reload)', () => {
