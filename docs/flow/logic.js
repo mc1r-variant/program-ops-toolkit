@@ -2,7 +2,7 @@
  * From Intake to Delivery: pure logic. No DOM, no storage.
  * Loads in the browser as window.FlowLogic and in Node via require().
  *
- * One state object holds everything the four stages share:
+ * One state object holds everything the stages share:
  *   { v, capacity, cutMode, example,
  *     items:       [{ id, name, createdAt, brief{...}, cut{value,days}, inPlay }],
  *     assumptions: [{ id, itemId, name, impact, sure, test, owner, due, status }],
@@ -616,7 +616,7 @@
 
   // ---------- one idea, start to finish ----------
   function journeyText(state, it) {
-    var out = ['DECISION FLOW: ' + itemName(it), ''];
+    var out = ['FROM INTAKE TO DELIVERY: ' + itemName(it), ''];
     var b = it.brief;
     var a = analyzeBrief(b);
 
