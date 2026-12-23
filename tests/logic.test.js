@@ -216,7 +216,7 @@ test('Decision Log: review dates and month arithmetic', () => {
 test('journey text pulls the whole story for one idea together', () => {
   const s = L.exampleState();
   const t = L.journeyText(s, s.items.find((i) => i.id === 'ex-dash'));
-  assert.match(t, /DECISION FLOW: Call-prep view for account managers/);
+  assert.match(t, /FROM INTAKE TO DELIVERY: Call-prep view for account managers/);
   assert.match(t, /Original request: Can you add a dashboard/);
   assert.match(t, /Rank 3 of 7: makes the cut/);
   assert.match(t, /3\. Assumptions \(5\)/);
